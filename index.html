@@ -16,6 +16,10 @@
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
+    <!-- Firebase Realtime Database (SDK Compat) -->
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
     <script>
         tailwind.config = {
             theme: {
@@ -199,9 +203,28 @@
                 </div>
                 <div>
                     <span class="font-western text-parchment-light text-base sm:text-lg tracking-wider block leading-none">LA FAMILIA</span>
-                    <span class="font-cinzel text-[11px] text-brass-light tracking-[0.2em] uppercase">ARK: Survival Ascended</span>
+                    <span class="font-cinzel text-[11px] text-brass-light tracking-[0.2em] uppercase block leading-tight">ARK: Survival Ascended</span>
                 </div>
             </button>
+
+            <!-- Botón de Iniciar sesión / Nombre de usuario a la derecha -->
+            <div id="header-auth-area" class="flex items-center gap-2">
+                <button id="login-btn" onclick="openAuthModal()" class="brass-button px-3.5 py-1.5 rounded-lg text-wood-950 font-cinzel text-xs sm:text-sm font-extrabold flex items-center gap-2">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                    <span>Iniciar sesión</span>
+                </button>
+
+                <div id="logged-user-badge" class="hidden items-center gap-2">
+                    <span class="px-3 py-1.5 rounded-lg bg-wood-900 border border-brass text-brass-light font-cinzel text-xs sm:text-sm font-bold flex items-center gap-2 shadow">
+                        <i class="fa-solid fa-user-shield text-emerald-400"></i>
+                        <span id="header-username-text">Admin</span>
+                    </span>
+                    <button onclick="logoutSession()" title="Cerrar sesión" class="px-2.5 py-1.5 rounded-lg bg-wood-800 hover:bg-wood-700 border border-brass-dark text-parchment-light font-cinzel text-xs transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-right-from-bracket text-brass-light"></i>
+                        <span class="hidden sm:inline">Salir</span>
+                    </button>
+                </div>
+            </div>
         </div>
     </header>
 
@@ -280,7 +303,7 @@
                         </div>
 
                         <div class="flex flex-wrap items-center gap-2.5">
-                            <button onclick="resetCurrentMapCounts()" class="px-3.5 py-2 rounded-lg bg-wood-800 hover:bg-wood-700 border border-brass-dark text-parchment-light font-cinzel text-xs sm:text-sm font-bold transition flex items-center gap-2">
+                            <button onclick="handleResetMapClick()" class="px-3.5 py-2 rounded-lg bg-wood-800 hover:bg-wood-700 border border-brass-dark text-parchment-light font-cinzel text-xs sm:text-sm font-bold transition flex items-center gap-2">
                                 <i class="fa-solid fa-rotate-left text-brass-light"></i>
                                 <span>Reiniciar Mapa</span>
                             </button>
@@ -297,6 +320,73 @@
             </div>
         </section>
     </main>
+
+    <!-- =====================================================================
+         MODAL DE INICIO DE SESIÓN (USUARIO ADMINISTRADOR COMPARTIDO)
+    ====================================================================== -->
+    <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="brass-frame rounded-2xl p-1.5 w-full max-w-md relative fade-in-up">
+            <span class="rivet top-2.5 left-2.5"></span>
+            <span class="rivet top-2.5 right-2.5"></span>
+            <span class="rivet bottom-2.5 left-2.5"></span>
+            <span class="rivet bottom-2.5 right-2.5"></span>
+
+            <div class="bg-wood-950 rounded-xl border border-brass-dark p-6">
+                <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-brass-dark/60">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-key text-brass-light text-lg"></i>
+                        <h3 class="font-western text-lg sm:text-xl text-parchment-light">INICIAR SESIÓN</h3>
+                    </div>
+                    <button onclick="closeAuthModal()" class="text-parchment-dark hover:text-parchment-light text-lg px-1.5" aria-label="Cerrar">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <p class="font-body text-xs sm:text-sm text-parchment-dark mb-4">
+                    Inicia sesión con el usuario de <strong class="text-parchment-light">La Familia</strong> para modificar cantidades o reiniciar mapas.
+                </p>
+
+                <form id="auth-form" onsubmit="submitLogin(event)" class="space-y-4">
+                    <div>
+                        <label for="auth-username" class="block font-cinzel text-xs font-bold uppercase tracking-wider text-brass-light mb-1">
+                            Usuario
+                        </label>
+                        <input id="auth-username" type="text" required autocomplete="username"
+                               placeholder="Ej. Admin"
+                               class="w-full rounded-lg bg-wood-900 border border-brass-dark px-3.5 py-2 font-body text-sm text-parchment-light focus:outline-none focus:border-brass-light">
+                    </div>
+
+                    <div>
+                        <label for="auth-password" class="block font-cinzel text-xs font-bold uppercase tracking-wider text-brass-light mb-1">
+                            Contraseña
+                        </label>
+                        <input id="auth-password" type="password" required autocomplete="current-password"
+                               placeholder="••••••••"
+                               class="w-full rounded-lg bg-wood-900 border border-brass-dark px-3.5 py-2 font-body text-sm text-parchment-light focus:outline-none focus:border-brass-light">
+                    </div>
+
+                    <label class="flex items-center gap-2.5 cursor-pointer select-none pt-1">
+                        <input id="auth-remember" type="checkbox" checked
+                               class="w-4 h-4 rounded border-brass-dark bg-wood-900 text-brass focus:ring-0">
+                        <span class="font-body text-xs sm:text-sm text-parchment">Recordar sesión en este equipo</span>
+                    </label>
+
+                    <p id="auth-error" class="hidden font-body text-xs text-rose-400 bg-rose-950/60 border border-rose-500/40 rounded-lg px-3 py-2">
+                        Usuario o contraseña incorrectos.
+                    </p>
+
+                    <div class="flex items-center justify-end gap-2.5 pt-2">
+                        <button type="button" onclick="closeAuthModal()" class="px-4 py-2 rounded-lg bg-wood-800 hover:bg-wood-700 border border-brass-dark text-parchment-light font-cinzel text-xs font-bold">
+                            Cancelar
+                        </button>
+                        <button type="submit" class="brass-button px-5 py-2 rounded-lg text-wood-950 font-cinzel text-xs font-extrabold">
+                            Entrar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
 
     <!-- =====================================================================
          FOOTER
@@ -341,7 +431,7 @@
                 </div>
                 <div>
                     <p id="toast-title" class="font-cinzel font-bold text-xs text-brass-light uppercase">Actualizado</p>
-                    <p id="toast-message" class="font-body text-xs text-parchment">Progreso guardado en este navegador.</p>
+                    <p id="toast-message" class="font-body text-xs text-parchment">Progreso guardado en la nube.</p>
                 </div>
             </div>
         </div>
@@ -349,8 +439,202 @@
 
     <script>
         const STORAGE_KEY = 'la_familia_asa_boss_counts_v1';
+        const SESSION_KEY = 'la_familia_asa_session_v1';
+        const DB_COUNTS_PATH = 'la_familia_asa_counts';
+
+        // Credenciales de administrador compartido (cámbialas por las de La Familia)
+        const ADMIN_CREDENTIALS = {
+            username: 'AdminFamilia',
+            password: 'Much0-vicio'
+        };
+
+        // Configuración de Firebase Realtime Database
+        const firebaseConfig = {
+            apiKey: "AIzaSyAYWyLzc_MXIEhCGurRe85be51O3FalsPI",
+            authDomain: "ark-base-la-familia.firebaseapp.com",
+            databaseURL: "https://ark-base-la-familia-default-rtdb.europe-west1.firebasedatabase.app",
+            projectId: "ark-base-la-familia",
+            storageBucket: "ark-base-la-familia.firebasestorage.app",
+            messagingSenderId: "997853465990",
+            appId: "1:997853465990:web:f212696168e7a2968db007"
+        };
+
+        let dbRef = null;
+        try {
+            firebase.initializeApp(firebaseConfig);
+            dbRef = firebase.database().ref(DB_COUNTS_PATH);
+        } catch (err) {
+            console.warn('No se pudo inicializar Firebase Realtime Database:', err);
+        }
+
         let savedCounts = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
         let activeMapId = 'the-island';
+        let currentSession = loadSession();
+
+        // Claves seguras para rutas de Firebase Realtime Database
+        function sanitizeDbKey(rawKey) {
+            return encodeURIComponent(String(rawKey)).replace(/\./g, '%2E');
+        }
+
+        function persistCountToCloud(storageKey, value) {
+            savedCounts[storageKey] = value;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(savedCounts));
+            renderMapsGrid();
+            if (dbRef) {
+                dbRef.child(sanitizeDbKey(storageKey)).set(value).catch(err => {
+                    console.warn('Error guardando en Firebase:', err);
+                    showToast('Aviso de Red', 'Guardado local; revisa la conexión con Firebase.');
+                });
+            }
+        }
+
+        function resetMapInCloud(mapId) {
+            const prefix = `${mapId}__`;
+            const updates = {};
+            Object.keys(savedCounts).forEach(k => {
+                if (k.startsWith(prefix)) {
+                    delete savedCounts[k];
+                    updates[sanitizeDbKey(k)] = null;
+                }
+            });
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(savedCounts));
+            renderMapsGrid();
+            if (dbRef && Object.keys(updates).length > 0) {
+                dbRef.update(updates).catch(err => {
+                    console.warn('Error reiniciando mapa en Firebase:', err);
+                });
+            }
+        }
+
+        function syncVisibleTrackerFromState() {
+            const section = document.getElementById('map-tracker-section');
+            if (!section || section.classList.contains('hidden')) return;
+
+            const container = document.getElementById('tracker-bosses-container');
+            container.querySelectorAll('.difficulty-section').forEach(diffSection => {
+                diffSection.querySelectorAll('.item-row').forEach(row => {
+                    const key = row.getAttribute('data-storage-key');
+                    const req = parseInt(row.getAttribute('data-req'), 10);
+                    const val = parseInt(savedCounts[key] || 0, 10);
+                    const select = row.querySelector('.qty-select');
+                    if (select && parseInt(select.value, 10) !== val) {
+                        select.value = String(val);
+                    }
+                    updateRowBadge(row, val, req);
+                });
+                updateSectionProgress(diffSection);
+            });
+        }
+
+        function subscribeToRealtimeCounts() {
+            if (!dbRef) return;
+            dbRef.on('value', (snapshot) => {
+                const cloudData = snapshot.val() || {};
+                const merged = {};
+
+                Object.entries(cloudData).forEach(([encodedKey, val]) => {
+                    let decodedKey = encodedKey;
+                    try {
+                        decodedKey = decodeURIComponent(encodedKey);
+                    } catch (_) {}
+                    const num = parseInt(val, 10);
+                    if (!Number.isNaN(num) && num > 0) {
+                        merged[decodedKey] = num;
+                    }
+                });
+
+                savedCounts = merged;
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(savedCounts));
+                renderMapsGrid();
+                syncVisibleTrackerFromState();
+            }, (err) => {
+                console.warn('Error escuchando cambios en Firebase:', err);
+            });
+        }
+
+        function loadSession() {
+            try {
+                const rawLocal = localStorage.getItem(SESSION_KEY);
+                if (rawLocal) return JSON.parse(rawLocal);
+                const rawSession = sessionStorage.getItem(SESSION_KEY);
+                if (rawSession) return JSON.parse(rawSession);
+            } catch (_) {}
+            return null;
+        }
+
+        function isLoggedIn() {
+            return Boolean(currentSession && currentSession.username);
+        }
+
+        function updateAuthHeaderUI() {
+            const loginBtn = document.getElementById('login-btn');
+            const badge = document.getElementById('logged-user-badge');
+            const nameEl = document.getElementById('header-username-text');
+
+            if (isLoggedIn()) {
+                loginBtn.classList.add('hidden');
+                badge.classList.remove('hidden');
+                badge.classList.add('flex');
+                nameEl.textContent = currentSession.username;
+            } else {
+                badge.classList.add('hidden');
+                badge.classList.remove('flex');
+                loginBtn.classList.remove('hidden');
+            }
+        }
+
+        function openAuthModal() {
+            document.getElementById('auth-error').classList.add('hidden');
+            document.getElementById('auth-username').value = ADMIN_CREDENTIALS.username;
+            document.getElementById('auth-password').value = '';
+            document.getElementById('auth-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('auth-password').focus(), 50);
+        }
+
+        function closeAuthModal() {
+            document.getElementById('auth-modal').classList.add('hidden');
+        }
+
+        function submitLogin(event) {
+            event.preventDefault();
+            const userInput = document.getElementById('auth-username').value.trim();
+            const passInput = document.getElementById('auth-password').value;
+            const remember = document.getElementById('auth-remember').checked;
+            const errorEl = document.getElementById('auth-error');
+
+            const validUser = userInput.toLowerCase() === ADMIN_CREDENTIALS.username.toLowerCase();
+            const validPass = passInput === ADMIN_CREDENTIALS.password;
+
+            if (!validUser || !validPass) {
+                errorEl.classList.remove('hidden');
+                return;
+            }
+
+            errorEl.classList.add('hidden');
+            const sessionData = { username: ADMIN_CREDENTIALS.username, at: Date.now() };
+            currentSession = sessionData;
+
+            localStorage.removeItem(SESSION_KEY);
+            sessionStorage.removeItem(SESSION_KEY);
+
+            if (remember) {
+                localStorage.setItem(SESSION_KEY, JSON.stringify(sessionData));
+            } else {
+                sessionStorage.setItem(SESSION_KEY, JSON.stringify(sessionData));
+            }
+
+            updateAuthHeaderUI();
+            closeAuthModal();
+            showToast('Sesión Iniciada', `Conectado como ${sessionData.username}. Ya puedes editar.`);
+        }
+
+        function logoutSession() {
+            currentSession = null;
+            localStorage.removeItem(SESSION_KEY);
+            sessionStorage.removeItem(SESSION_KEY);
+            updateAuthHeaderUI();
+            showToast('Sesión Cerrada', 'Has cerrado la sesión de administrador.');
+        }
 
         const islandBosses = [
             {
@@ -841,11 +1125,60 @@
             }
         }
 
+        function getMapSummary(map) {
+            const diffStats = {
+                gamma: { done: 0, total: 0 },
+                beta: { done: 0, total: 0 },
+                alpha: { done: 0, total: 0 }
+            };
+            let artDone = 0, artTotal = 0;
+            let tribDone = 0, tribTotal = 0;
+
+            map.bosses.forEach(boss => {
+                boss.difficulties.forEach(diff => {
+                    const bucket = diffStats[diff.key];
+                    diff.groups.forEach(group => {
+                        group.items.forEach(item => {
+                            const key = getItemStorageKey(map.id, boss.id, diff.key, item.name);
+                            const currentVal = parseInt(savedCounts[key] || 0, 10);
+                            const isComplete = currentVal >= item.req;
+
+                            if (bucket) {
+                                bucket.total++;
+                                if (isComplete) bucket.done++;
+                            }
+
+                            if (group.type === 'artefactos') {
+                                artTotal++;
+                                if (isComplete) artDone++;
+                            } else {
+                                tribTotal++;
+                                if (isComplete) tribDone++;
+                            }
+                        });
+                    });
+                });
+            });
+
+            const pct = (d, t) => (t > 0 ? Math.round((d / t) * 100) : 0);
+
+            return {
+                gammaPct: pct(diffStats.gamma.done, diffStats.gamma.total),
+                betaPct: pct(diffStats.beta.done, diffStats.beta.total),
+                alphaPct: pct(diffStats.alpha.done, diffStats.alpha.total),
+                artDone,
+                artTotal,
+                tribDone,
+                tribTotal
+            };
+        }
+
         function renderMapsGrid() {
             const grid = document.getElementById('maps-grid');
             grid.innerHTML = '';
 
             arkMaps.forEach((map, index) => {
+                const summary = getMapSummary(map);
                 const card = document.createElement('article');
                 card.className = 'map-card brass-frame rounded-2xl p-1.5 cursor-pointer relative group flex flex-col';
                 card.style.animationDelay = `${index * 40}ms`;
@@ -858,8 +1191,8 @@
                     <span class="rivet bottom-2.5 right-2.5"></span>
 
                     <div class="bg-wood-950 rounded-xl overflow-hidden flex-grow flex flex-col border border-brass-dark/90">
-                        <div class="relative h-36 bg-gradient-to-br ${map.gradient} p-4 flex items-center justify-center overflow-hidden">
-                            <div class="w-14 h-14 rounded-full bg-wood-950/80 border-2 border-brass/80 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                        <div class="relative h-32 bg-gradient-to-br ${map.gradient} p-4 flex items-center justify-center overflow-hidden">
+                            <div class="w-13 h-13 w-14 h-14 rounded-full bg-wood-950/80 border-2 border-brass/80 flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
                                 <i class="fa-solid ${map.icon} text-2xl" style="color: ${map.accentColor}"></i>
                             </div>
                         </div>
@@ -874,9 +1207,56 @@
                         </div>
 
                         <div class="p-4 pt-3 flex-grow flex flex-col justify-between text-center">
-                            <p class="font-body text-xs text-parchment-dark mb-4">
+                            <p class="font-body text-xs text-parchment-dark mb-3">
                                 ${map.biome}
                             </p>
+
+                            <!-- Mini-resumen del estado del mapa -->
+                            <div class="bg-wood-900/80 border border-brass-dark/50 rounded-lg p-2.5 mb-3 text-left space-y-2">
+                                <!-- Barras compactas Gamma / Beta / Alpha -->
+                                <div class="grid grid-cols-3 gap-1.5">
+                                    <div>
+                                        <div class="flex justify-between font-cinzel text-[9px] font-bold text-emerald-400 mb-0.5">
+                                            <span>G</span>
+                                            <span>${summary.gammaPct}%</span>
+                                        </div>
+                                        <div class="w-full h-1.5 bg-wood-950 rounded-full overflow-hidden border border-wood-800">
+                                            <div class="h-full bg-emerald-500 transition-all duration-300" style="width: ${summary.gammaPct}%"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between font-cinzel text-[9px] font-bold text-sky-400 mb-0.5">
+                                            <span>B</span>
+                                            <span>${summary.betaPct}%</span>
+                                        </div>
+                                        <div class="w-full h-1.5 bg-wood-950 rounded-full overflow-hidden border border-wood-800">
+                                            <div class="h-full bg-sky-500 transition-all duration-300" style="width: ${summary.betaPct}%"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between font-cinzel text-[9px] font-bold text-rose-400 mb-0.5">
+                                            <span>A</span>
+                                            <span>${summary.alphaPct}%</span>
+                                        </div>
+                                        <div class="w-full h-1.5 bg-wood-950 rounded-full overflow-hidden border border-wood-800">
+                                            <div class="h-full bg-rose-500 transition-all duration-300" style="width: ${summary.alphaPct}%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Contadores rápidos de Artefactos y Tributos -->
+                                <div class="flex items-center justify-between pt-1.5 border-t border-wood-800/80 font-cinzel text-[10px]">
+                                    <span class="text-emerald-300 flex items-center gap-1" title="Artefactos completados">
+                                        <i class="fa-solid fa-gem text-[9px]"></i>
+                                        <span>${summary.artDone}/${summary.artTotal}</span>
+                                    </span>
+                                    <span class="text-amber-300 flex items-center gap-1" title="Tributos y trofeos completados">
+                                        <i class="fa-solid fa-skull text-[9px]"></i>
+                                        <span>${summary.tribDone}/${summary.tribTotal}</span>
+                                    </span>
+                                </div>
+                            </div>
+
                             <span class="font-cinzel text-xs font-bold text-parchment-light group-hover:text-brass-light transition flex items-center justify-center gap-1.5 pt-2 border-t border-wood-800/80">
                                 <span>Ver Bosses y Contador</span>
                                 <i class="fa-solid fa-arrow-down text-[11px] group-hover:translate-y-0.5 transition-transform"></i>
@@ -1010,10 +1390,17 @@
                     const row = e.target.closest('.item-row');
                     const req = parseInt(row.getAttribute('data-req'), 10);
                     const key = row.getAttribute('data-storage-key');
-                    const val = parseInt(e.target.value, 10);
+                    const prevVal = parseInt(savedCounts[key] || 0, 10);
 
-                    savedCounts[key] = val;
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(savedCounts));
+                    if (!isLoggedIn()) {
+                        e.target.value = prevVal;
+                        openAuthModal();
+                        showToast('Sesión Requerida', 'Inicia sesión para modificar cantidades.');
+                        return;
+                    }
+
+                    const val = parseInt(e.target.value, 10);
+                    persistCountToCloud(key, val);
 
                     updateRowBadge(row, val, req);
                     updateSectionProgress(row.closest('.difficulty-section'));
@@ -1065,12 +1452,17 @@
             if (text) text.textContent = `${percent}%`;
         }
 
+        function handleResetMapClick() {
+            if (!isLoggedIn()) {
+                openAuthModal();
+                showToast('Sesión Requerida', 'Inicia sesión para reiniciar el mapa.');
+                return;
+            }
+            resetCurrentMapCounts();
+        }
+
         function resetCurrentMapCounts() {
-            const prefix = `${activeMapId}__`;
-            Object.keys(savedCounts).forEach(k => {
-                if (k.startsWith(prefix)) delete savedCounts[k];
-            });
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(savedCounts));
+            resetMapInCloud(activeMapId);
             const currentMap = arkMaps.find(m => m.id === activeMapId) || arkMaps[0];
             renderBossTracker(currentMap);
             showToast('Mapa Reiniciado', `Se han puesto a 0 los contadores de ${currentMap.name}.`);
@@ -1100,6 +1492,8 @@
         window.addEventListener('DOMContentLoaded', () => {
             initEmbers();
             renderMapsGrid();
+            updateAuthHeaderUI();
+            subscribeToRealtimeCounts();
         });
     </script>
 </body>
