@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LA FAMILIA | Todo Por El Vicio - Portal ARK: Survival Ascended</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Tipografías con estilo rústico, occidental/aventura y pergamino -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&family=Rye&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome para iconos temáticos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'western': ['"Rye"', '"Cinzel Decorative"', 'serif'],
+                        'cinzel': ['"Cinzel"', 'serif'],
+                        'body': ['"Lora"', 'serif'],
+                    },
+                    colors: {
+                        wood: {
+                            950: '#120b07',
+                            900: '#1d120b',
+                            800: '#2c1c11',
+                            700: '#3e2718',
+                        },
+                        parchment: {
+                            light: '#f4e4c1',
+                            DEFAULT: '#e2c792',
+                            dark: '#c29f61',
+                            edge: '#8c6b36',
+                        },
+                        brass: {
+                            light: '#f3d085',
+                            DEFAULT: '#c59648',
+                            dark: '#7c5821',
+                            shadow: '#3d290c',
+                        },
+                        dino: {
+                            olive: '#2b3626',
+                            dark: '#192116',
+                        }
+                    },
+                    boxShadow: {
+                        'brass': '0 10px 25px -5px rgba(0, 0, 0, 0.85), inset 0 1px 1px rgba(243, 208, 133, 0.6)',
+                        'parchment': '0 8px 20px rgba(0,0,0,0.75), inset 0 0 30px rgba(139, 90, 43, 0.35)',
+                        'ember': '0 0 25px rgba(217, 138, 43, 0.45)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Textura de tablones de madera oscura rústica inspirada en el fondo del logo */
+        body {
+            background-color: #160d08;
+            background-image: 
+                /* Vetas sutiles de madera */
+                repeating-linear-gradient(
+                    0deg,
+                    rgba(0, 0, 0, 0.25) 0px,
+                    rgba(0, 0, 0, 0.25) 2px,
+                    transparent 2px,
+                    transparent 8px
+                ),
+                /* Separación entre tablones horizontales */
+                repeating-linear-gradient(
+                    180deg,
+                    rgba(10, 5, 2, 0.85) 0px,
+                    rgba(10, 5, 2, 0.85) 3px,
+                    rgba(46, 28, 17, 0.4) 4px,
+                    rgba(32, 19, 11, 0.3) 120px,
+                    rgba(10, 5, 2, 0.85) 123px
+                ),
+                /* Viñeta cálida radial central */
+                radial-gradient(circle at 50% 15%, rgba(89, 55, 28, 0.45) 0%, rgba(18, 10, 6, 0.96) 80%);
+            background-attachment: fixed;
+            color: #f4e4c1;
+            overflow-x: hidden;
+        }
+
+        /* Textura de pergamino envejecido */
+        .parchment-bg {
+            background: linear-gradient(135deg, #edd8ad 0%, #dcb97a 50%, #c89e58 100%);
+            box-shadow: inset 0 0 24px rgba(92, 58, 20, 0.55), 0 6px 15px rgba(0, 0, 0, 0.8);
+            border: 1px solid #8a6229;
+            position: relative;
+        }
+
+        /* Efecto metálico de bronce / latón envejecido */
+        .brass-frame {
+            background: linear-gradient(145deg, #d8ab5b 0%, #9b702c 45%, #5d3f12 100%);
+            box-shadow: 
+                0 12px 28px rgba(0, 0, 0, 0.85),
+                inset 0 2px 3px rgba(255, 232, 175, 0.65),
+                inset 0 -3px 6px rgba(38, 22, 5, 0.9);
+            border: 2px solid #472e0b;
+        }
+
+        .brass-button {
+            background: linear-gradient(180deg, #e0b566 0%, #b07f34 55%, #7d5419 100%);
+            border: 1px solid #f5d896;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.7), inset 0 1px 1px rgba(255, 255, 255, 0.5);
+            text-shadow: 0 1px 2px rgba(25, 14, 3, 0.85);
+            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .brass-button:hover {
+            background: linear-gradient(180deg, #edd08c 0%, #c8933f 55%, #8f611e 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(218, 155, 58, 0.45), inset 0 1px 2px rgba(255, 255, 255, 0.7);
+        }
+
+        .brass-button:active {
+            transform: translateY(1px);
+        }
+
+        /* Remaches metálicos en las esquinas */
+        .rivet {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #fae1a8 0%, #b88435 55%, #4a300b 100%);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), inset 0 1px 1px rgba(255,255,255,0.6);
+            position: absolute;
+            z-index: 20;
+        }
+
+        /* Cinta de pergamino tipo banner */
+        .ribbon-banner {
+            background: linear-gradient(180deg, #f3e0b5 0%, #d8b370 85%, #b88e47 100%);
+            border-top: 2px solid #78521d;
+            border-bottom: 2px solid #593b11;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.75);
+            position: relative;
+        }
+
+        /* Animación sutil de ascuas flotantes en el fondo */
+        @keyframes floatEmber {
+            0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+            20% { opacity: 0.8; }
+            80% { opacity: 0.5; }
+            100% { transform: translateY(-100vh) translateX(35px) scale(0.3); opacity: 0; }
+        }
+
+        .ember {
+            position: fixed;
+            bottom: -10px;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #ffcf70 0%, #e06d1b 70%, transparent 100%);
+            box-shadow: 0 0 8px #ff9d3b;
+            pointer-events: none;
+            z-index: 1;
+            animation: floatEmber linear infinite;
+        }
+
+        /* Tarjeta de mapa con elevación y brillo cálido */
+        .map-card {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+        .map-card:hover {
+            transform: translateY(-8px) scale(1.015);
+            box-shadow: 0 18px 35px rgba(0, 0, 0, 0.95), 0 0 25px rgba(212, 154, 62, 0.35);
+        }
+
+        /* Transición suave entre vista Índice y vista Detalle de Mapa */
+        .fade-in-up {
+            animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Scrollbar personalizada estilo bronce */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #140b06;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #b8863b, #6b4816);
+            border-radius: 5px;
+            border: 1px solid #2b1a0c;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-brass selection:text-wood-950 relative">
+
+    <!-- Contenedor de ascuas ambientales -->
+    <div id="embers-container" aria-hidden="true"></div>
+
+    <!-- Barra Superior de Navegación / Placa de Bronce -->
+    <header class="relative z-30 border-b-2 border-brass-dark/80 bg-wood-950/90 backdrop-blur-sm shadow-2xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Mini marca izquierda -->
+            <button onclick="showHomeView()" class="flex items-center gap-3 text-left group focus:outline-none">
+                <div class="w-10 h-10 rounded-full brass-frame flex items-center justify-center p-0.5 shadow-md group-hover:scale-105 transition-transform">
+                    <div class="w-full h-full rounded-full bg-dino-olive flex items-center justify-center border border-brass-dark">
+                        <i class="fa-solid fa-dragon text-brass-light text-base"></i>
+                    </div>
+                </div>
+                <div>
+                    <span class="font-western text-parchment-light text-base sm:text-lg tracking-wider block leading-none">LA FAMILIA</span>
+                    <span class="font-cinzel text-[11px] text-brass-light tracking-[0.2em] uppercase">ARK: Survival Ascended</span>
+                </div>
+            </button>
+
+            <!-- Estado del Clúster y Botones Rápidos -->
+            <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
+                <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-dino-dark/90 border border-brass-dark/70 text-xs font-cinzel text-parchment">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399]"></span>
+                    <span>CLÚSTER ONLINE • <strong class="text-brass-light" id="total-players-badge">64 / 240</strong> SUPERVIVIENTES</span>
+                </div>
+
+                <button onclick="openRulesModal()" class="px-3 py-1.5 rounded-lg bg-wood-800 hover:bg-wood-700 border border-brass-dark text-parchment-light text-xs sm:text-sm font-cinzel font-semibold transition flex items-center gap-1.5 shadow-md">
+                    <i class="fa-solid fa-scroll text-brass-light"></i>
+                    <span>Normativa</span>
+                </button>
+
+                <button onclick="copyDiscordInvite()" class="brass-button px-3.5 py-1.5 rounded-lg text-wood-950 font-cinzel font-extrabold text-xs sm:text-sm flex items-center gap-1.5">
+                    <i class="fa-brands fa-discord text-base"></i>
+                    <span>Discord</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         VISTA PRINCIPAL: ÍNDICE DE MAPAS (HOME)
+    ====================================================================== -->
+			<section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-10 flex flex-col items-center text-center">
+			<!-- Portada con el Logo de La Familia -->
+			<div class="w-full max-w-2xl mb-6 relative group">
+				<div class="brass-frame rounded-2xl p-2 sm:p-2.5 shadow-2xl">
+					<span class="rivet top-3 left-3"></span>
+					<span class="rivet top-3 right-3"></span>
+					<span class="rivet bottom-3 left-3"></span>
+					<span class="rivet bottom-3 right-3"></span>
+					<img src="img/logo.jpg"
+						 alt="Logo La Familia - Todo por el vicio"
+						 class="w-full max-h-[420px] sm:max-h-[470px] rounded-xl object-contain mx-auto bg-wood-950/70">
+				</div>
+			</div>
+
+			<!-- Título y Descripción Integrados sobre la Madera (mismo ancho max-w-2xl) -->
+			<div class="w-full max-w-2xl mx-auto px-2 sm:px-4 text-center">
+				<div class="inline-block px-3.5 py-1 rounded bg-wood-900/90 text-brass-light font-cinzel text-xs tracking-[0.25em] uppercase mb-2.5 border border-brass-dark/80 shadow">
+					Recuento total de:
+				</div>
+
+				<h1 class="font-western text-2xl sm:text-4xl text-parchment-light tracking-wider mb-3 drop-shadow-[0_3px_8px_rgba(0,0,0,0.95)]">
+					TROFEOS Y ARTEFACTOS
+				</h1>
+
+				<div class="w-36 h-[2px] mx-auto mb-3.5 bg-gradient-to-r from-transparent via-brass to-transparent"></div>
+
+				<p class="font-body text-parchment text-sm sm:text-base leading-relaxed drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">
+					Apunta y suma todos y cada uno de los artefactos o trofeos que vayas consiguiendo para <strong class="font-semibold text-brass-light">La Familia</strong>, y así saber cuantos nos faltan todavía.<br>
+					<span class="text-parchment-dark italic">Los BOSSES nos esperan.</span>
+				</p>
+			</div>
+
+        <!-- SECCIÓN PRINCIPAL: ÍNDICE DE MAPAS DE ARK SURVIVAL ASCENDED -->
+        <section id="map-index" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+            
+				<!-- Encabezado del Índice -->
+		<div class="mb-8 pb-4 border-b border-brass-dark/60 text-left">
+			<h2 class="font-western text-xl sm:text-2xl text-parchment-light tracking-wide">SELECCIONA TU MAPA</h2>
+			<p class="font-body text-xs sm:text-sm text-parchment-dark mt-1">Haz clic sobre cualquier mapa para entrar en su página</p>
+		</div>
+		
+            <!-- Cuadrícula de Mapas -->
+            <div id="maps-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-7">
+                <!-- Las tarjetas se renderizan dinámicamente con JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- =====================================================================
+         VISTA DEDICADA DEL MAPA SELECCIONADO (SIMULA LA PÁGINA DE CADA MAPA)
+    ====================================================================== -->
+    <section id="map-detail-view" class="hidden relative z-20 flex-grow max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 sm:py-12 fade-in-up">
+        <!-- Botón Volver al Índice -->
+        <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+            <button onclick="showHomeView()" class="brass-button px-4 py-2 rounded-xl font-cinzel font-bold text-wood-950 text-sm flex items-center gap-2">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Volver al Índice de Mapas</span>
+            </button>
+
+            <div class="flex items-center gap-2 text-xs font-cinzel text-parchment-dark">
+                <span>LA FAMILIA</span>
+                <i class="fa-solid fa-chevron-right text-[10px] text-brass"></i>
+                <span>MAPAS ASA</span>
+                <i class="fa-solid fa-chevron-right text-[10px] text-brass"></i>
+                <span id="detail-breadcrumb" class="text-brass-light font-bold">THE ISLAND</span>
+            </div>
+        </div>
+
+        <!-- Marco Principal de la Página del Mapa -->
+        <div class="brass-frame rounded-2xl p-1.5 sm:p-2.5 shadow-2xl relative">
+            <span class="rivet top-3 left-3"></span>
+            <span class="rivet top-3 right-3"></span>
+            <span class="rivet bottom-3 left-3"></span>
+            <span class="rivet bottom-3 right-3"></span>
+
+            <div class="bg-wood-950 rounded-xl overflow-hidden border border-brass-dark">
+                <!-- Cabecera Visual Atmosférica del Mapa -->
+                <div id="detail-hero-banner" class="relative h-64 sm:h-80 flex flex-col justify-end p-6 sm:p-10 overflow-hidden">
+                    <!-- Arte SVG / Fondo dinámico del bioma -->
+                    <div id="detail-biome-art" class="absolute inset-0 pointer-events-none"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-wood-950 via-wood-950/60 to-transparent"></div>
+
+                    <div class="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-2">
+                                <span id="detail-status-badge" class="px-3 py-1 rounded-md text-xs font-cinzel font-bold uppercase tracking-wider"></span>
+                                <span id="detail-type-badge" class="px-3 py-1 rounded-md bg-wood-900/90 border border-brass-dark text-parchment text-xs font-cinzel"></span>
+                                <span id="detail-difficulty-badge" class="px-3 py-1 rounded-md bg-wood-900/90 border border-brass-dark text-brass-light text-xs font-cinzel"></span>
+                            </div>
+                            <h1 id="detail-title" class="font-western text-3xl sm:text-5xl text-parchment-light drop-shadow-[0_4px_10px_rgba(0,0,0,0.95)]">
+                                THE ISLAND
+                            </h1>
+                            <p id="detail-subtitle" class="font-cinzel text-sm sm:text-base text-brass-light mt-1 tracking-wider">
+                                El Arca Primigenia • Cuna de los Supervivientes
+                            </p>
+                        </div>
+
+                        <!-- Caja de Conexión Rápida -->
+                        <div class="bg-wood-900/95 border-2 border-brass rounded-xl p-4 shadow-xl min-w-[260px]">
+                            <div class="flex items-center justify-between text-xs font-cinzel text-parchment-dark mb-1">
+                                <span>ESTADO DEL SERVIDOR</span>
+                                <span id="detail-players" class="text-emerald-400 font-bold">18 / 70 Jugadores</span>
+                            </div>
+                            <div class="bg-wood-950 px-3 py-2 rounded border border-brass-dark/70 font-mono text-xs text-parchment-light mb-3 truncate" id="detail-ip-display">
+                                steam://connect/lafamilia-asa.gg:27015
+                            </div>
+                            <button id="detail-connect-btn" onclick="copyCurrentMapIP()" class="w-full brass-button py-2.5 px-4 rounded-lg font-cinzel font-extrabold text-wood-950 text-sm flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-plug"></i>
+                                <span>Copiar IP / Conectar</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contenido Detallado en Estilo Pergamino y Tablones -->
+                <div class="p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Columna Izquierda (2/3): Crónica del Mapa y Características -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <div class="parchment-bg rounded-xl p-6 text-wood-950">
+                            <h2 class="font-western text-xl text-wood-950 border-b-2 border-wood-800/30 pb-2 mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-book-open text-wood-800"></i>
+                                <span>Crónica de Exploración</span>
+                            </h2>
+                            <p id="detail-description" class="font-body text-sm sm:text-base leading-relaxed text-wood-900">
+                                Descripción detallada del mapa...
+                            </p>
+                        </div>
+
+                        <!-- Criaturas Destacadas y Jefes -->
+                        <div class="bg-wood-900/80 border border-brass-dark/80 rounded-xl p-6">
+                            <h3 class="font-cinzel font-bold text-lg text-brass-light mb-4 flex items-center gap-2">
+                                <i class="fa-solid fa-paw"></i>
+                                <span>Fauna Emblemática y Guardianes</span>
+                            </h3>
+                            <div id="detail-creatures" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                <!-- Dinámico -->
+                            </div>
+                        </div>
+
+                        <!-- Recursos Clave y Consejos de La Familia -->
+                        <div class="bg-wood-900/80 border border-brass-dark/80 rounded-xl p-6">
+                            <h3 class="font-cinzel font-bold text-lg text-brass-light mb-3 flex items-center gap-2">
+                                <i class="fa-solid fa-gem"></i>
+                                <span>Recursos Estratégicos & Zonas de Base</span>
+                            </h3>
+                            <ul id="detail-tips" class="space-y-2.5 font-body text-sm text-parchment">
+                                <!-- Dinámico -->
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Columna Derecha (1/3): Ficha Técnica del Servidor -->
+                    <div class="space-y-6">
+                        <div class="bg-dino-dark border-2 border-brass-dark rounded-xl p-5 shadow-lg">
+                            <h3 class="font-western text-lg text-parchment-light border-b border-brass-dark/60 pb-2.5 mb-4 text-center">
+                                PARÁMETROS DEL ARCA
+                            </h3>
+                            <dl class="space-y-3 font-cinzel text-xs sm:text-sm">
+                                <div class="flex justify-between py-1.5 border-b border-wood-800">
+                                    <dt class="text-parchment-dark">Modalidad:</dt>
+                                    <dd id="detail-mode" class="text-parchment-light font-bold">PvE / Eventos PvP</dd>
+                                </div>
+                                <div class="flex justify-between py-1.5 border-b border-wood-800">
+                                    <dt class="text-parchment-dark">Transferencia:</dt>
+                                    <dd class="text-emerald-400 font-bold">Ítems y Dinos Activa</dd>
+                                </div>
+                                <div class="flex justify-between py-1.5 border-b border-wood-800">
+                                    <dt class="text-parchment-dark">Vuelo en Cuevas:</dt>
+                                    <dd id="detail-cave-fly" class="text-parchment-light font-bold">Desactivado</dd>
+                                </div>
+                                <div class="flex justify-between py-1.5 border-b border-wood-800">
+                                    <dt class="text-parchment-dark">Mods Activos:</dt>
+                                    <dd class="text-brass-light font-bold">Super Spyglass, QoL+</dd>
+                                </div>
+                                <div class="flex justify-between py-1.5">
+                                    <dt class="text-parchment-dark">Reinicio Diario:</dt>
+                                    <dd class="text-parchment-light font-bold">05:00 AM (CET)</dd>
+                                </div>
+                            </dl>
+                        </div>
+
+                        <!-- Navegación rápida a otros mapas desde la ficha -->
+                        <div class="bg-wood-900/90 border border-brass-dark/70 rounded-xl p-5">
+                            <h4 class="font-cinzel font-bold text-sm text-brass-light uppercase tracking-wider mb-3">
+                                Saltar a otro Obelisco
+                            </h4>
+                            <div id="quick-map-links" class="flex flex-wrap gap-1.5">
+                                <!-- Botones pequeños de otros mapas -->
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         FOOTER CON ESTÉTICA MADERA Y BRONCE
+    ====================================================================== -->
+    <footer class="relative z-20 border-t-2 border-brass-dark bg-wood-950/95 text-parchment-dark py-8 px-4 mt-auto">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-full brass-frame flex items-center justify-center p-0.5">
+                    <div class="w-full h-full rounded-full bg-dino-olive flex items-center justify-center">
+                        <i class="fa-solid fa-paw text-brass-light text-lg"></i>
+                    </div>
+                </div>
+                <div>
+                    <p class="font-western text-parchment-light text-base tracking-wider">LA FAMILIA</p>
+                    <p class="font-cinzel text-xs text-brass-light tracking-[0.22em]">TODO POR EL VICIO</p>
+                </div>
+            </div>
+
+            <p class="font-body text-xs sm:text-sm text-center text-parchment-dark max-w-md">
+                Los de siempre jugando a lo de siempre ;)
+            </p>
+
+            <div class="flex items-center gap-3">
+                <button onclick="openRulesModal()" class="text-xs font-cinzel text-parchment hover:text-brass-light underline underline-offset-4 transition">
+                    Canal de Youtube
+                </button>
+                <span class="text-brass-dark">•</span>
+                <button onclick="copyDiscordInvite()" class="text-xs font-cinzel text-parchment hover:text-brass-light underline underline-offset-4 transition">
+                    Unirse a Discord
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         MODAL DE NORMATIVA DEL CLÚSTER (SIN ALERTAS NATIVAS)
+    ====================================================================== -->
+    <div id="rules-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="brass-frame rounded-2xl p-1.5 max-w-xl w-full shadow-2xl relative fade-in-up">
+            <span class="rivet top-3 left-3"></span>
+            <span class="rivet top-3 right-3"></span>
+            <span class="rivet bottom-3 left-3"></span>
+            <span class="rivet bottom-3 right-3"></span>
+
+            <div class="parchment-bg rounded-xl p-6 sm:p-8 text-wood-950 max-h-[85vh] overflow-y-auto">
+                <div class="flex items-center justify-between border-b-2 border-wood-800/30 pb-3 mb-4">
+                    <h3 class="font-western text-xl sm:text-2xl text-wood-950 flex items-center gap-2">
+                        <i class="fa-solid fa-scroll text-wood-800"></i>
+                        <span>CÓDIGO DE LA FAMILIA</span>
+                    </h3>
+                    <button onclick="closeRulesModal()" class="w-8 h-8 rounded-full bg-wood-900 text-parchment-light hover:bg-wood-800 flex items-center justify-center transition" aria-label="Cerrar">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <ul class="space-y-3 font-body text-sm sm:text-base text-wood-900">
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-shield-halved text-wood-800 mt-1"></i>
+                        <span><strong>Respeto ante todo:</strong> Somos una familia. No se toleran insultos, toxicidad ni trampas/exploits en ningún mapa del clúster.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-ban text-wood-800 mt-1"></i>
+                        <span><strong>Construcción responsable:</strong> Prohibido bloquear obeliscos, cuevas de artefactos o zonas de aparición masiva de recursos (metal/obsidiana).</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-broom text-wood-800 mt-1"></i>
+                        <span><strong>Limpieza de trampas:</strong> Recoge tus trampas de doma una vez hayas capturado a la criatura para mantener el mapa limpio y fluido.</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i class="fa-solid fa-users text-wood-800 mt-1"></i>
+                        <span><strong>Límite de tribu:</strong> Máximo 6 supervivientes por tribu y hasta 2 bases principales por mapa.</span>
+                    </li>
+                </ul>
+
+                <div class="mt-6 pt-4 border-t border-wood-800/30 flex justify-end">
+                    <button onclick="closeRulesModal()" class="brass-button px-5 py-2 rounded-lg font-cinzel font-bold text-wood-950 text-sm">
+                        Entendido, ¡Todo por el vicio!
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         NOTIFICACIÓN TOAST ESTILO PERGAMINO Y BRONCE
+    ====================================================================== -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="brass-frame rounded-xl p-1 shadow-2xl">
+            <div class="bg-wood-950 border border-brass px-4 py-3 rounded-lg flex items-center gap-3 text-parchment-light">
+                <div class="w-8 h-8 rounded-full bg-emerald-900/80 border border-emerald-400 flex items-center justify-center text-emerald-300">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <div>
+                    <p id="toast-title" class="font-cinzel font-bold text-xs text-brass-light uppercase">Enlace Copiado</p>
+                    <p id="toast-message" class="font-body text-xs text-parchment">IP lista para pegar en consola o Steam.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         LÓGICA INTERACTIVA Y DATOS DE LOS 12 MAPAS DE ARK SURVIVAL ASCENDED
+    ====================================================================== -->
+    <script>
+        // Base de datos completa de los mapas oficiales de ARK: Survival Ascended
+        const arkMaps = [
+            {
+                id: 'the-island',
+                name: 'The Island',
+                subtitle: 'El Arca Primigenia',
+                category: 'story',
+                status: 'active',
+                players: '22 / 70',
+                difficulty: 'Clásico • Media',
+                biome: 'Selva, Volcán y Glaciares',
+                ip: 'steam://connect/island.lafamilia-asa.gg:27015',
+                mode: 'PvE Clúster Principal',
+                caveFly: 'Desactivado',
+                gradient: 'from-emerald-950 via-teal-900 to-amber-950',
+                accentColor: '#34d399',
+                icon: 'fa-mountain-sun',
+                description: 'El origen de toda leyenda en ARK: Survival Ascended. Rodeada de playas tropicales, densas junglas, pantanos traicioneros y un imponente volcán central, The Island es el hogar principal de La Familia donde ascenderás enfrentándote a la Broodmother, el Megapithecus y el Dragón.',
+                creatures: ['Rex & Giga', 'Rhyniognatha', 'Therizinosaurus'],
+                tips: [
+                    'El Volcán y la Montaña Helada ofrecen las mayores vetas de metal puro y obsidiana.',
+                    'Ideal para establecer tu base principal de crianza y comercio con otras tribus.',
+                    'Prepara un buen equipo de Megatheriums antes de entrar en la cueva de la Broodmother.'
+                ]
+            },
+            {
+                id: 'scorched-earth',
+                name: 'Scorched Earth',
+                subtitle: 'Dunas de Fuego y Tormentas',
+                category: 'story',
+                status: 'active',
+                players: '14 / 70',
+                difficulty: 'Extrema • Calor',
+                biome: 'Desierto Árido y Cañones',
+                ip: 'steam://connect/scorched.lafamilia-asa.gg:27017',
+                mode: 'PvE Clúster',
+                caveFly: 'Desactivado',
+                gradient: 'from-amber-950 via-orange-900 to-yellow-950',
+                accentColor: '#fbbf24',
+                icon: 'fa-sun',
+                description: 'Un páramo implacable donde el calor extremo, las tormentas eléctricas y los gusanos de la muerte ponen a prueba tu resistencia. Sobrevive en los oasis, conquista la cicatriz de los Wyverns para robar sus huevos y desafía a la temible Mantícora.',
+                creatures: ['Wyvern de Fuego/Rayo', 'Fasolasuchus', 'Rock Elemental'],
+                tips: [
+                    'Construye siempre con Adobe para evitar morir por golpe de calor dentro de tu propia base.',
+                    'Los Jerboas son indispensables: te avisarán con antelación del clima extremo.',
+                    'La Cicatriz del Wyvern requiere monturas rápidas como Pteranodons o Lymantrias bien subidas.'
+                ]
+            },
+            {
+                id: 'the-center',
+                name: 'The Center',
+                subtitle: 'Islas Flotantes y Abismos',
+                category: 'custom',
+                status: 'active',
+                players: '16 / 70',
+                difficulty: 'Media • Exploración',
+                biome: 'Archipiélago e Isla Flotante',
+                ip: 'steam://connect/center.lafamilia-asa.gg:27019',
+                mode: 'PvE Clúster',
+                caveFly: 'Permitido',
+                gradient: 'from-cyan-950 via-blue-900 to-emerald-950',
+                accentColor: '#38bdf8',
+                icon: 'fa-water',
+                description: 'Un mundo monumental diseñado para los amantes de la exploración y las mega-construcciones. Cuenta con una gigantesca isla flotante suspendida sobre abismos subterráneos iluminados por cristales, océanos profundos y ruinas ancestrales.',
+                creatures: ['Pyromane', 'Shastasaurus', 'Mosasaurus'],
+                tips: [
+                    'Niveles salvajes con mayor probabilidad de aparecer cerca del máximo (150).',
+                    'El mundo subterráneo tiene entradas gigantescas aptas para voladores.',
+                    'Excelente mapa para farmear perlas negras y construir bases acuáticas.'
+                ]
+            },
+            {
+                id: 'aberration',
+                name: 'Aberration',
+                subtitle: 'Las Profundidades Bioluminiscentes',
+                category: 'story',
+                status: 'active',
+                players: '12 / 70',
+                difficulty: 'Muy Alta • Sin Voladores',
+                biome: 'Cavernas Subterráneas y Radiación',
+                ip: 'steam://connect/aberration.lafamilia-asa.gg:27021',
+                mode: 'PvE Clúster',
+                caveFly: 'Prohibido (Sin Voladores)',
+                gradient: 'from-purple-950 via-fuchsia-950 to-indigo-950',
+                accentColor: '#e879f9',
+                icon: 'fa-radiation',
+                description: 'Un Arca dañada cuya superficie arde durante el día, obligando a los supervivientes a vivir en un ecosistema subterráneo bioluminiscente. Sin criaturas voladoras tradicionales, dependerás de tirolinas, planeadores y los ágiles Rock Drakes para descender hasta la zona radiactiva.',
+                creatures: ['Rock Drake', 'Reaper King', 'Yi Ling & Karkinos'],
+                tips: [
+                    'Lleva siempre una mascota de luz (Bulbdog, Shinehorn) cargada para repeler a los Nameless.',
+                    'Necesitarás trajes anti-radiación completos antes de bajar a la zona rosa.',
+                    'El metal azul de la zona bioluminiscente es el mejor lugar de todo el clúster para farmear lingotes.'
+                ]
+            },
+            {
+                id: 'extinction',
+                name: 'Extinction',
+                subtitle: 'La Tierra Devastada por el Elemento',
+                category: 'story',
+                status: 'active',
+                players: '10 / 70',
+                difficulty: 'Alta • Titanes',
+                biome: 'Santuario Urbano y Páramos',
+                ip: 'steam://connect/extinction.lafamilia-asa.gg:27023',
+                mode: 'PvE Clúster',
+                caveFly: 'Permitido',
+                gradient: 'from-slate-900 via-zinc-800 to-purple-950',
+                accentColor: '#a78bfa',
+                icon: 'fa-meteor',
+                description: 'Regresa al planeta Tierra donde todo comenzó y terminó. Explora las ruinas de una metrópolis futurista protegida por cúpulas climáticas, defiende cápsulas de suministros orbitales y domestica colosales Titanes para derrotar al Rey Titán.',
+                creatures: ['Managarmr', 'Dreadnoughtus', 'Gacha & Snow Owl'],
+                tips: [
+                    'Defiende las Venas de Elemento para conseguir polvo y fragmentos de Elemento en masa.',
+                    'Los Gachas son clave para producir cristales con recursos raros automáticamente.',
+                    'Cuidado al salir de la ciudad: los meteoritos caen periódicamente en los páramos.'
+                ]
+            },
+            {
+                id: 'ragnarok',
+                name: 'Ragnarok',
+                subtitle: 'Tierras Nórdicas y Volcanes',
+                category: 'custom',
+                status: 'coming',
+                players: 'Próximamente',
+                difficulty: 'Media • Aventura',
+                biome: 'Fiordos, Tierras Altas y Desierto',
+                ip: 'Apertura Próxima en Clúster',
+                mode: 'PvE Clúster',
+                caveFly: 'Permitido',
+                gradient: 'from-stone-900 via-amber-950 to-sky-950',
+                accentColor: '#f59e0b',
+                icon: 'fa-shield-halved',
+                description: 'Uno de los mapas favoritos de toda la comunidad de ARK. Combina paisajes nórdicos majestuosos, ruinas de castillos, volcanes activos, cañones de Wyverns y un extenso desierto lleno de secretos y laberintos mortales.',
+                creatures: ['Griffin (Grifo)', 'Ice Wyvern', 'Ovis en Tierras Altas'],
+                tips: [
+                    'Las Tierras Altas (Highlands) son el mejor lugar para domesticar caballos Equus y conseguir zanahorias.',
+                    'Prepara antorchas y ganchos para superar el Laberinto de la Vida.',
+                    'En La Familia abriremos este servidor con un evento especial inaugural.'
+                ]
+            },
+            {
+                id: 'valguero',
+                name: 'Valguero',
+                subtitle: 'Acantilados Blancos y Abismo Esmeralda',
+                category: 'custom',
+                status: 'coming',
+                players: 'Próximamente',
+                difficulty: 'Media • Variado',
+                biome: 'Acantilados, Tundra y Caverna Abisal',
+                ip: 'Apertura Próxima en Clúster',
+                mode: 'PvE Clúster',
+                caveFly: 'Desactivado',
+                gradient: 'from-teal-950 via-emerald-950 to-stone-900',
+                accentColor: '#2dd4bf',
+                icon: 'fa-tree',
+                description: 'Conocido por sus espectaculares acantilados blancos, vastos lagos y una gigantesca caverna subterránea que replica el bioma de Aberration con su propio océano abisal oculto bajo la superficie.',
+                creatures: ['Deinonychus', 'Karkinos', 'Ice Wyvern'],
+                tips: [
+                    'Busca los nidos de Deinonychus en los acantilados: sus plumas sangrantes son letales contra jefes.',
+                    'La zona abisal subterránea permite conseguir gemas y recursos de Aberration.'
+                ]
+            },
+            {
+                id: 'crystal-isles',
+                name: 'Crystal Isles',
+                subtitle: 'Islas Flotantes de Cristal',
+                category: 'custom',
+                status: 'coming',
+                players: 'Próximamente',
+                difficulty: 'Baja / Media • Visual',
+                biome: 'Islas Etéreas y Colmenas Gigantes',
+                ip: 'Apertura Próxima en Clúster',
+                mode: 'PvE Clúster',
+                caveFly: 'Permitido',
+                gradient: 'from-pink-950 via-rose-950 to-indigo-950',
+                accentColor: '#f472b6',
+                icon: 'fa-gem',
+                description: 'Un paraíso visual repleto de formaciones cristalinas gigantes, islas flotantes conectadas por corrientes de agua y colmenas colosales. Hogar de los pacíficos pero poderosos Crystal Wyverns que pueden domesticarse de forma pasiva.',
+                creatures: ['Crystal Wyvern', 'Tropeognathus', 'Griffin'],
+                tips: [
+                    'Puedes domesticar Crystal Wyverns de forma pasiva subiéndote a su lomo con Cristal Primigenio.',
+                    'Ideal para recolectar grandes cantidades de cristal, polímero orgánico y miel.'
+                ]
+            },
+            {
+                id: 'genesis-1',
+                name: 'Genesis: Parte 1',
+                subtitle: 'Simulación de Biomas Extremos',
+                category: 'story',
+                status: 'coming',
+                players: 'Próximamente',
+                difficulty: 'Alta • Misiones HLN-A',
+                biome: 'Pantano, Ártico, Océano, Volcán y Lunar',
+                ip: 'Apertura Próxima en Clúster',
+                mode: 'PvE Clúster',
+                caveFly: 'Desactivado',
+                gradient: 'from-blue-950 via-indigo-950 to-cyan-950',
+                accentColor: '#60a5fa',
+                icon: 'fa-microchip',
+                description: 'Acompañado por tu guía holográfica HLN-A, supera desafíos y misiones a través de cinco biomas aislados, desde las profundidades oceánicas hasta el espacio exterior del bioma Lunar sin gravedad.',
+                creatures: ['Bloodstalker', 'Ferox', 'Magmasaur & Astrocetus'],
+                tips: [
+                    'Usa los hexágonos ganados en misiones para comprar recursos directamente en la tienda de HLN-A.',
+                    'Los Magmasaurus son las mejores criaturas recolectoras de metal de todo el juego.'
+                ]
+            },
+            {
+                id: 'genesis-2',
+                name: 'Genesis: Parte 2',
+                subtitle: 'La Nave Colonial Genesis',
+                category: 'story',
+                status: 'coming',
+                players: 'Próximamente',
+                difficulty: 'Media / Alta • Tek',
+                biome: 'Anillos Eden y Corrupción de Rockwell',
+                ip: 'Apertura Próxima en Clúster',
+                mode: 'PvE Clúster',
+                caveFly: 'Permitido',
+                gradient: 'from-violet-950 via-purple-900 to-emerald-950',
+                accentColor: '#c084fc',
+                icon: 'fa-rocket',
+                description: 'El desenlace épico de la historia principal a bordo de una nave espacial del tamaño de un planeta, dividida entre el paraíso exuberante del Anillo Edén y las entrañas corruptas controladas por Sir Edmund Rockwell.',
+                creatures: ['Shadowmane', 'Maewing', 'Stryder Tek'],
+                tips: [
+                    'Los Maewing revolucionan la crianza al alimentar automáticamente a todas las crías cercanas.',
+                    'Domestica un Stryder Tek para vincularlo directamente a tus almacenamientos dedicados.'
+                ]
+            },
+            {
+                id: 'fjordur',
+                name: 'Fjordur',
+                subtitle: 'Reinos Mitológicos Nórdicos',
+                category: 'custom',
+                status: 'coming',
+                players: 'Próximamente',
+                difficulty: 'Alta • Reinos y Runas',
+                biome: 'Midgard, Asgard, Jotunheim y Vanaheim',
+                ip: 'Apertura Próxima en Clúster',
+                mode: 'PvE Clúster',
+                caveFly: 'Solo en Midgard',
+                gradient: 'from-sky-950 via-slate-900 to-emerald-950',
+                accentColor: '#7dd3fc',
+                icon: 'fa-hammer',
+                description: 'Un vasto reino inspirado en la mitología nórdica con cuatro mundos explorables mediante portales rúnicos, mini-jefes dispersos y algunas de las criaturas más útiles jamás añadidas a ARK.',
+                creatures: ['Desmodus', 'Andrewsarchus', 'Fjordhawk & Fenrir'],
+                tips: [
+                    'El Desmodus permite fabricar elixires sanguíneos que aceleran un 30% la doma y la impronta.',
+                    'Lleva siempre un Fjordhawk en el hombro: recuperará tu inventario si mueres.'
+                ]
+            },
+            {
+                id: 'lost-island',
+                name: 'Lost Island',
+                subtitle: 'Ruinas Perdidas y Selvas Antiguas',
+                category: 'custom',
+                status: 'coming',
+                players: 'Próximamente',
+                difficulty: 'Media • Exploración',
+                biome: 'Selva Antigua, Desierto y Cumbres Nevadas',
+                ip: 'Apertura Próxima en Clúster',
+                mode: 'PvE Clúster',
+                caveFly: 'Permitido',
+                gradient: 'from-lime-950 via-emerald-950 to-amber-950',
+                accentColor: '#a3e635',
+                icon: 'fa-leaf',
+                description: 'Un continente inmenso repleto de templos cubiertos de maleza, cascadas monumentales y todos los biomas clásicos reunidos en un mapa de proporciones colosales.',
+                creatures: ['Sinomacrops', 'Dinopithecus', 'Amargasaurus'],
+                tips: [
+                    'El Sinomacrops actúa como mochila propulsora y paracaídas vivo en tu espalda.',
+                    'Ideal para tribus que buscan grandes extensiones tranquilas para construir aldeas.'
+                ]
+            }
+        ];
+
+        let currentSelectedMap = arkMaps[0];
+        let currentFilter = 'all';
+
+        // Generar ascuas flotantes ambientales en el fondo
+        function initEmbers() {
+            const container = document.getElementById('embers-container');
+            const emberCount = 18;
+            for (let i = 0; i < emberCount; i++) {
+                const ember = document.createElement('div');
+                ember.className = 'ember';
+                ember.style.left = `${Math.random() * 100}vw`;
+                ember.style.animationDuration = `${8 + Math.random() * 12}s`;
+                ember.style.animationDelay = `${Math.random() * 10}s`;
+                ember.style.width = `${2 + Math.random() * 3}px`;
+                ember.style.height = ember.style.width;
+                container.appendChild(ember);
+            }
+        }
+
+        // Renderizar tarjetas del índice de mapas
+        function renderMapsGrid(filter = 'all') {
+            const grid = document.getElementById('maps-grid');
+            grid.innerHTML = '';
+
+            const filteredMaps = arkMaps.filter(map => {
+                if (filter === 'all') return true;
+                if (filter === 'active') return map.status === 'active';
+                return map.category === filter;
+            });
+
+            filteredMaps.forEach((map, index) => {
+                const isActive = map.status === 'active';
+                const card = document.createElement('article');
+                card.className = 'map-card brass-frame rounded-2xl p-1.5 cursor-pointer relative group flex flex-col';
+                card.style.animationDelay = `${index * 45}ms`;
+                card.onclick = () => openMapDetail(map.id);
+
+                card.innerHTML = `
+                    <!-- Remaches metálicos en las 4 esquinas -->
+                    <span class="rivet top-2.5 left-2.5"></span>
+                    <span class="rivet top-2.5 right-2.5"></span>
+                    <span class="rivet bottom-2.5 left-2.5"></span>
+                    <span class="rivet bottom-2.5 right-2.5"></span>
+
+                    <div class="bg-wood-950 rounded-xl overflow-hidden flex-grow flex flex-col border border-brass-dark/90">
+                        
+                        <!-- Cabecera Visual Atmosférica del Bioma -->
+                        <div class="relative h-40 bg-gradient-to-br ${map.gradient} p-4 flex flex-col justify-between overflow-hidden">
+                            <!-- Patrón topográfico sutil -->
+                            <svg class="absolute inset-0 w-full h-full opacity-20 group-hover:scale-110 transition-transform duration-700" viewBox="0 0 200 120" preserveAspectRatio="none">
+                                <path d="M-10,90 Q40,55 95,85 T210,70 L210,130 L-10,130 Z" fill="#000"/>
+                                <path d="M-10,105 Q60,75 130,98 T210,88 L210,130 L-10,130 Z" fill="#000" opacity="0.7"/>
+                                <circle cx="165" cy="28" r="18" fill="${map.accentColor}" opacity="0.35"/>
+                            </svg>
+
+                            <!-- Fila superior: Estado y Jugadores -->
+                            <div class="relative z-10 flex items-center justify-between gap-2">
+                                ${isActive 
+                                    ? `<span class="px-2.5 py-0.5 rounded bg-emerald-950/90 border border-emerald-500/70 text-emerald-300 font-cinzel text-[11px] font-bold flex items-center gap-1.5 shadow">
+                                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>ONLINE
+                                       </span>`
+                                    : `<span class="px-2.5 py-0.5 rounded bg-wood-950/90 border border-amber-600/60 text-amber-300 font-cinzel text-[11px] font-bold shadow">
+                                        <i class="fa-solid fa-hourglass-half mr-1 text-[10px]"></i>PRÓXIMAMENTE
+                                       </span>`
+                                }
+                                <span class="px-2 py-0.5 rounded bg-black/65 text-parchment font-cinzel text-[11px] border border-white/10">
+                                    ${map.players}
+                                </span>
+                            </div>
+
+                            <!-- Icono central emblemático -->
+                            <div class="relative z-10 my-auto flex justify-center">
+                                <div class="w-12 h-12 rounded-full bg-wood-950/80 border-2 border-brass/80 flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:border-brass-light transition-all">
+                                    <i class="fa-solid ${map.icon} text-xl" style="color: ${map.accentColor}"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Banner de Pergamino con el Nombre del Mapa -->
+                        <div class="ribbon-banner py-2 px-3 text-center -mt-3 mx-3 rounded shadow-md z-10">
+                            <h3 class="font-western text-lg text-wood-950 tracking-wide leading-tight truncate">
+                                ${map.name}
+                            </h3>
+                            <p class="font-cinzel text-[10px] font-bold text-wood-800 uppercase tracking-widest truncate">
+                                ${map.subtitle}
+                            </p>
+                        </div>
+
+                        <!-- Información y Acción -->
+                        <div class="p-4 pt-3 flex-grow flex flex-col justify-between text-center">
+                            <div class="space-y-1.5 mb-4">
+                                <p class="font-body text-xs text-parchment-dark line-clamp-2">
+                                    ${map.biome}
+                                </p>
+                                <div class="inline-block px-2.5 py-0.5 rounded-full bg-wood-900 border border-brass-dark/60 text-[11px] font-cinzel text-brass-light">
+                                    ${map.difficulty}
+                                </div>
+                            </div>
+
+                            <div class="pt-2 border-t border-wood-800/80 flex items-center justify-between gap-2">
+                                <span class="font-cinzel text-xs font-bold text-parchment-light group-hover:text-brass-light transition flex items-center gap-1.5 mx-auto">
+                                    <span>Explorar Mapa</span>
+                                    <i class="fa-solid fa-arrow-right text-[11px] group-hover:translate-x-1 transition-transform"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        // Filtrar mapas por pestaña
+        function filterMaps(filterType) {
+            currentFilter = filterType;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === filterType) {
+                    btn.className = 'filter-btn active-filter px-3.5 py-1.5 rounded-lg font-cinzel text-xs sm:text-sm font-bold border transition bg-brass text-wood-950 border-brass-light shadow';
+                } else {
+                    btn.className = 'filter-btn px-3.5 py-1.5 rounded-lg font-cinzel text-xs sm:text-sm font-bold border transition bg-wood-900/90 text-parchment border-brass-dark/70 hover:border-brass';
+                }
+            });
+            renderMapsGrid(filterType);
+        }
+
+        // Abrir la vista dedicada del mapa seleccionado
+        function openMapDetail(mapId) {
+            const map = arkMaps.find(m => m.id === mapId);
+            if (!map) return;
+
+            currentSelectedMap = map;
+            const isActive = map.status === 'active';
+
+            // Rellenar datos en la vista de detalle
+            document.getElementById('detail-breadcrumb').textContent = map.name.toUpperCase();
+            document.getElementById('detail-title').textContent = map.name;
+            document.getElementById('detail-subtitle').textContent = `${map.subtitle} • ${map.biome}`;
+            document.getElementById('detail-description').textContent = map.description;
+            document.getElementById('detail-players').textContent = isActive ? `${map.players} Jugadores` : 'En Preparación';
+            document.getElementById('detail-players').className = isActive ? 'text-emerald-400 font-bold' : 'text-amber-400 font-bold';
+            document.getElementById('detail-ip-display').textContent = map.ip;
+            document.getElementById('detail-mode').textContent = map.mode;
+            document.getElementById('detail-cave-fly').textContent = map.caveFly;
+            document.getElementById('detail-difficulty-badge').textContent = map.difficulty;
+            document.getElementById('detail-type-badge').textContent = map.category === 'story' ? 'Mapa Historia (Canon)' : 'Expansión Oficial';
+
+            // Badge de estado
+            const statusBadge = document.getElementById('detail-status-badge');
+            if (isActive) {
+                statusBadge.className = 'px-3 py-1 rounded-md text-xs font-cinzel font-bold uppercase tracking-wider bg-emerald-950 border border-emerald-400 text-emerald-300';
+                statusBadge.innerHTML = '<i class="fa-solid fa-circle-check mr-1"></i> Servidor Activo';
+            } else {
+                statusBadge.className = 'px-3 py-1 rounded-md text-xs font-cinzel font-bold uppercase tracking-wider bg-amber-950 border border-amber-400 text-amber-300';
+                statusBadge.innerHTML = '<i class="fa-solid fa-hourglass-half mr-1"></i> Próxima Apertura';
+            }
+
+            // Botón de conexión
+            const connectBtn = document.getElementById('detail-connect-btn');
+            if (isActive) {
+                connectBtn.innerHTML = '<i class="fa-solid fa-plug"></i><span>Copiar IP / Conectar</span>';
+            } else {
+                connectBtn.innerHTML = '<i class="fa-solid fa-bell"></i><span>Copiar Info de Apertura</span>';
+            }
+
+            // Arte de fondo del banner
+            const heroBanner = document.getElementById('detail-hero-banner');
+            heroBanner.className = `relative h-64 sm:h-80 flex flex-col justify-end p-6 sm:p-10 overflow-hidden bg-gradient-to-br ${map.gradient}`;
+            
+            document.getElementById('detail-biome-art').innerHTML = `
+                <svg class="w-full h-full opacity-25" viewBox="0 0 800 320" preserveAspectRatio="none">
+                    <circle cx="680" cy="70" r="55" fill="${map.accentColor}" opacity="0.4"/>
+                    <path d="M0,250 Q180,140 380,220 T800,170 L800,320 L0,320 Z" fill="#000"/>
+                    <path d="M0,280 Q240,190 500,260 T800,220 L800,320 L0,320 Z" fill="#000" opacity="0.8"/>
+                </svg>
+            `;
+
+            // Criaturas emblemáticas
+            const creaturesContainer = document.getElementById('detail-creatures');
+            creaturesContainer.innerHTML = map.creatures.map(creature => `
+                <div class="bg-wood-950/90 border border-brass-dark/70 rounded-lg p-3 flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-full bg-dino-olive border border-brass flex items-center justify-center text-brass-light shrink-0">
+                        <i class="fa-solid fa-dragon text-xs"></i>
+                    </div>
+                    <span class="font-cinzel font-bold text-xs sm:text-sm text-parchment-light">${creature}</span>
+                </div>
+            `).join('');
+
+            // Consejos y recursos
+            const tipsContainer = document.getElementById('detail-tips');
+            tipsContainer.innerHTML = map.tips.map(tip => `
+                <li class="flex items-start gap-2.5">
+                    <i class="fa-solid fa-compass text-brass-light mt-1 shrink-0"></i>
+                    <span>${tip}</span>
+                </li>
+            `).join('');
+
+            // Enlaces rápidos a otros mapas
+            const quickLinks = document.getElementById('quick-map-links');
+            quickLinks.innerHTML = arkMaps.map(m => `
+                <button onclick="openMapDetail('${m.id}')" 
+                    class="px-2.5 py-1 rounded text-xs font-cinzel transition border ${m.id === map.id 
+                        ? 'bg-brass text-wood-950 font-bold border-brass-light' 
+                        : 'bg-wood-950 text-parchment-dark border-brass-dark/60 hover:text-parchment-light hover:border-brass'}">
+                    ${m.name}
+                </button>
+            `).join('');
+
+            // Alternar vistas con scroll suave arriba
+            document.getElementById('home-view').classList.add('hidden');
+            const detailView = document.getElementById('map-detail-view');
+            detailView.classList.remove('hidden');
+            detailView.classList.remove('fade-in-up');
+            void detailView.offsetWidth; // Reiniciar animación
+            detailView.classList.add('fade-in-up');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Volver al índice principal
+        function showHomeView() {
+            document.getElementById('map-detail-view').classList.add('hidden');
+            const homeView = document.getElementById('home-view');
+            homeView.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Utilidad de copiado seguro al portapapeles (sin alert)
+        function copyToClipboard(text, title, message) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(title, message);
+            } catch (err) {
+                showToast('Información', text);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function copyCurrentMapIP() {
+            if (!currentSelectedMap) return;
+            if (currentSelectedMap.status === 'active') {
+                copyToClipboard(
+                    currentSelectedMap.ip,
+                    `IP de ${currentSelectedMap.name} Copiada`,
+                    'Pégala en Steam o en la consola de ARK (open IP) para entrar.'
+                );
+            } else {
+                copyToClipboard(
+                    `Clúster LA FAMILIA - Próxima apertura: ${currentSelectedMap.name}`,
+                    'Mapa en Preparación',
+                    'Únete a nuestro Discord para votar la fecha de apertura.'
+                );
+            }
+        }
+
+        function copyDiscordInvite() {
+            copyToClipboard(
+                'https://discord.gg/lafamilia-todoporelvicio',
+                'Invitación de Discord Copiada',
+                '¡Pégala en tu navegador y únete a La Familia!'
+            );
+        }
+
+        // Mostrar Toast personalizado
+        let toastTimeout;
+        function showToast(title, message) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-title').textContent = title;
+            document.getElementById('toast-message').textContent = message;
+
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3800);
+        }
+
+        // Control del Modal de Normativa
+        function openRulesModal() {
+            const modal = document.getElementById('rules-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeRulesModal() {
+            const modal = document.getElementById('rules-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Cerrar modal al hacer clic fuera
+        document.getElementById('rules-modal').addEventListener('click', function(e) {
+            if (e.target === this) closeRulesModal();
+        });
+
+        // Inicializar al cargar la página
+        window.addEventListener('DOMContentLoaded', () => {
+            initEmbers();
+            renderMapsGrid('all');
+        });
+    </script>
+</body>
+</html>
