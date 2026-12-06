@@ -1355,6 +1355,11 @@
             const trophies = uniqueInventory.filter(i => i.category !== 'artefactos' && i.name.toLowerCase().includes('trophy'));
             const tributes = uniqueInventory.filter(i => i.category !== 'artefactos' && !i.name.toLowerCase().includes('trophy'));
 
+            const sortByName = (a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' });
+            artifacts.sort(sortByName);
+            tributes.sort(sortByName);
+            trophies.sort(sortByName);
+
             const renderGroup = (title, items, badgeStyle) => {
                 if (!items.length) return '';
                 const rowsHtml = items.map(item => {
