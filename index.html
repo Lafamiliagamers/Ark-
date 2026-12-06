@@ -312,9 +312,16 @@
 
                     <!-- Estado de cada Boss y Dificultad + Botón de Realizado -->
                     <div>
-                        <div class="mb-4">
-                            <h3 class="font-western text-xl sm:text-2xl text-parchment-light tracking-wide">ESTADO DE BOSSES</h3>
-                            <p class="font-body text-xs sm:text-sm text-parchment-dark">Comprueba requisitos según el almacén del mapa y marca los bosses ya completados.</p>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                            <div>
+                                <h3 class="font-western text-xl sm:text-2xl text-parchment-light tracking-wide">ESTADO DE BOSSES</h3>
+                                <p class="font-body text-xs sm:text-sm text-parchment-dark">Comprueba requisitos según el almacén del mapa y marca los bosses ya completados.</p>
+                            </div>
+                            <button type="button" onclick="openMissingReportModal()"
+                                    class="brass-button px-4 py-2 rounded-lg text-wood-950 font-cinzel text-xs sm:text-sm font-extrabold flex items-center gap-2 self-start sm:self-auto shrink-0">
+                                <i class="fa-solid fa-scroll"></i>
+                                <span>Informe de Faltantes</span>
+                            </button>
                         </div>
                         <div id="tracker-bosses-container" class="space-y-6"></div>
                     </div>
@@ -386,6 +393,59 @@
                         </button>
                     </div>
                 </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL DE INFORME DE FALTANTES (ARTEFACTOS, TRIBUTOS Y TROFEOS)
+    ====================================================================== -->
+    <div id="missing-report-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="brass-frame rounded-2xl p-1.5 w-full max-w-2xl max-h-[90vh] flex flex-col relative fade-in-up">
+            <span class="rivet top-2.5 left-2.5"></span>
+            <span class="rivet top-2.5 right-2.5"></span>
+            <span class="rivet bottom-2.5 left-2.5"></span>
+            <span class="rivet bottom-2.5 right-2.5"></span>
+
+            <div class="bg-wood-950 rounded-xl border border-brass-dark p-5 sm:p-6 flex flex-col overflow-hidden">
+                <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-brass-dark/60 shrink-0">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-scroll text-brass-light text-lg"></i>
+                        <div>
+                            <h3 id="report-modal-title" class="font-western text-lg sm:text-xl text-parchment-light">INFORME DE FALTANTES</h3>
+                            <p id="report-modal-subtitle" class="font-body text-xs text-parchment-dark">Resumen de recursos que faltan en el almacén del mapa.</p>
+                        </div>
+                    </div>
+                    <button onclick="closeMissingReportModal()" class="text-parchment-dark hover:text-parchment-light text-lg px-1.5" aria-label="Cerrar">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- Opciones de filtro rápido -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-brass-dark/40 shrink-0">
+                    <label class="flex items-center gap-2 cursor-pointer select-none">
+                        <input id="report-ignore-done" type="checkbox" checked onchange="renderMissingReportContent()"
+                               class="w-4 h-4 rounded border-brass-dark bg-wood-900 text-brass focus:ring-0">
+                        <span class="font-body text-xs sm:text-sm text-parchment">Ignorar bosses marcados como realizados</span>
+                    </label>
+                    <span id="report-total-badge" class="font-cinzel text-xs font-bold text-brass-light"></span>
+                </div>
+
+                <!-- Contenido scrollable del informe -->
+                <div id="missing-report-body" class="overflow-y-auto pr-1 space-y-4 flex-grow"></div>
+
+                <!-- Acciones del modal -->
+                <div class="flex flex-wrap items-center justify-end gap-2.5 pt-4 mt-4 border-t border-brass-dark/60 shrink-0">
+                    <button type="button" onclick="copyMissingReportText()"
+                            class="px-4 py-2 rounded-lg bg-wood-800 hover:bg-wood-700 border border-brass-dark text-parchment-light font-cinzel text-xs font-bold flex items-center gap-2">
+                        <i class="fa-solid fa-copy text-brass-light"></i>
+                        <span>Copiar para Discord</span>
+                    </button>
+                    <button type="button" onclick="closeMissingReportModal()"
+                            class="brass-button px-5 py-2 rounded-lg text-wood-950 font-cinzel text-xs font-extrabold">
+                        Cerrar
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -1452,6 +1512,155 @@
 
                 container.appendChild(bossEl);
             });
+        }
+
+        let lastGeneratedReportText = '';
+
+        function openMissingReportModal() {
+            renderMissingReportContent();
+            document.getElementById('missing-report-modal').classList.remove('hidden');
+        }
+
+        function closeMissingReportModal() {
+            document.getElementById('missing-report-modal').classList.add('hidden');
+        }
+
+        function computeMissingSummary(map, ignoreDoneBosses) {
+            const maxNeededByItem = new Map();
+            const bossesNeedingItem = new Map();
+
+            map.bosses.forEach(boss => {
+                if (ignoreDoneBosses && isBossDone(map.id, boss.id)) return;
+                boss.difficulties.forEach(diff => {
+                    diff.reqs.forEach(r => {
+                        const have = getStockQty(map.id, r.name);
+                        const missingForThis = Math.max(0, r.req - have);
+                        if (missingForThis > 0) {
+                            const prevMax = maxNeededByItem.get(r.name) || 0;
+                            if (missingForThis > prevMax) {
+                                maxNeededByItem.set(r.name, missingForThis);
+                            }
+                            if (!bossesNeedingItem.has(r.name)) {
+                                bossesNeedingItem.set(r.name, new Set());
+                            }
+                            bossesNeedingItem.get(r.name).add(`${boss.shortName || boss.name} (${diff.label})`);
+                        }
+                    });
+                });
+            });
+
+            const artifacts = [];
+            const tributes = [];
+            const trophies = [];
+
+            map.inventory.forEach(item => {
+                const missing = maxNeededByItem.get(item.name);
+                if (!missing) return;
+                const entry = {
+                    name: item.name,
+                    missing,
+                    have: getStockQty(map.id, item.name),
+                    usedBy: Array.from(bossesNeedingItem.get(item.name) || [])
+                };
+                if (item.category === 'artefactos') {
+                    artifacts.push(entry);
+                } else if (item.name.toLowerCase().includes('trophy')) {
+                    trophies.push(entry);
+                } else {
+                    tributes.push(entry);
+                }
+            });
+
+            return { artifacts, tributes, trophies };
+        }
+
+        function renderMissingReportContent() {
+            const map = arkMaps.find(m => m.id === activeMapId) || arkMaps[0];
+            const ignoreDone = document.getElementById('report-ignore-done').checked;
+
+            document.getElementById('report-modal-title').textContent = `INFORME DE FALTANTES • ${map.name.toUpperCase()}`;
+            document.getElementById('report-modal-subtitle').textContent = ignoreDone
+                ? 'Recursos que faltan para los bosses pendientes del mapa.'
+                : 'Recursos que faltan contando todos los bosses del mapa.';
+
+            const { artifacts, tributes, trophies } = computeMissingSummary(map, ignoreDone);
+            const totalTypes = artifacts.length + tributes.length + trophies.length;
+            const totalUnits = [...artifacts, ...tributes, ...trophies].reduce((acc, i) => acc + i.missing, 0);
+
+            document.getElementById('report-total-badge').textContent = totalTypes === 0
+                ? 'TODO COMPLETO'
+                : `${totalTypes} tipos (${totalUnits} uds.)`;
+
+            const bodyEl = document.getElementById('missing-report-body');
+
+            if (totalTypes === 0) {
+                lastGeneratedReportText = `📜 **INFORME DE FALTANTES - ${map.name.toUpperCase()}**\n✅ ¡No falta ningún artefacto, tributo ni trofeo!`;
+                bodyEl.innerHTML = `
+                    <div class="rounded-xl bg-emerald-950/50 border border-emerald-500/40 p-6 text-center space-y-2">
+                        <i class="fa-solid fa-circle-check text-emerald-400 text-3xl"></i>
+                        <h4 class="font-cinzel text-base font-bold text-emerald-300">¡TODO LISTO EN ${map.name.toUpperCase()}!</h4>
+                        <p class="font-body text-xs sm:text-sm text-parchment">No falta ningún artefacto, tributo ni trofeo para los bosses seleccionados.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const renderReportSection = (title, items, badgeStyle) => {
+                if (!items.length) return '';
+                const rows = items.map(it => `
+                    <div class="flex items-center justify-between gap-3 px-3 py-2 rounded-lg bg-wood-900/90 border border-brass-dark/50">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            ${getItemVisual(it.name)}
+                            <div class="min-w-0">
+                                <p class="font-body text-xs sm:text-sm text-parchment-light truncate">${it.name}</p>
+                                <p class="font-body text-[11px] text-parchment-dark truncate">Para: ${it.usedBy.join(', ')}</p>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-rose-950/85 text-rose-300 border border-rose-500/40 font-cinzel text-xs font-bold shrink-0">
+                            Faltan ${it.missing}
+                        </span>
+                    </div>
+                `).join('');
+
+                return `
+                    <div>
+                        <div class="font-cinzel text-xs font-bold uppercase tracking-wider px-3 py-1.5 rounded mb-2 ${badgeStyle}">
+                            ${title} (${items.length})
+                        </div>
+                        <div class="space-y-1.5">
+                            ${rows}
+                        </div>
+                    </div>
+                `;
+            };
+
+            bodyEl.innerHTML = `
+                ${renderReportSection('Artefactos que faltan', artifacts, 'bg-emerald-950/70 text-emerald-300 border-l-4 border-emerald-500')}
+                ${renderReportSection('Tributos que faltan', tributes, 'bg-amber-950/60 text-amber-300 border-l-4 border-amber-500')}
+                ${renderReportSection('Trofeos que faltan', trophies, 'bg-purple-950/60 text-purple-300 border-l-4 border-purple-500')}
+            `;
+
+            const lines = [`📜 **INFORME DE FALTANTES — ${map.name.toUpperCase()}**`];
+            if (artifacts.length) {
+                lines.push('', '🟢 **Artefactos:**');
+                artifacts.forEach(a => lines.push(`• ${a.name}: **faltan ${a.missing}**`));
+            }
+            if (tributes.length) {
+                lines.push('', '🟠 **Tributos:**');
+                tributes.forEach(t => lines.push(`• ${t.name}: **faltan ${t.missing}**`));
+            }
+            if (trophies.length) {
+                lines.push('', '🟣 **Trofeos:**');
+                trophies.forEach(tr => lines.push(`• ${tr.name}: **faltan ${tr.missing}**`));
+            }
+            lastGeneratedReportText = lines.join('\n');
+        }
+
+        function copyMissingReportText() {
+            if (!lastGeneratedReportText) return;
+            navigator.clipboard.writeText(lastGeneratedReportText)
+                .then(() => showToast('Informe Copiado', 'Listo para pegar en Discord con Ctrl+V.'))
+                .catch(() => showToast('Error al copiar', 'No se pudo acceder al portapapeles.'));
         }
 
         function handleToggleBossDone(bossId) {
