@@ -764,7 +764,8 @@
             'Artifact of the Chaos': 'img/artifacts/Chaos.jpg',
             'Artifact of the Growth': 'img/artifacts/Growth.jpg',
             'Artifact of the Void': 'img/artifacts/Void.jpg',
-            'Artifact of the Devious': 'img/artifacts/Devious.jpg'
+            'Artifact of the Devious': 'img/artifacts/Devious.jpg',
+            'Artifact of the Lost': 'img/artifacts/Lost.jpg'
         };
 
         const TRIBUTE_IMAGES = {
@@ -774,7 +775,9 @@
             'Titanoboa Venom': 'https://ark.wiki.gg/images/thumb/Titanoboa_Venom.png/64px-Titanoboa_Venom.png?dd515b',
             'Megalodon Tooth': 'https://ark.wiki.gg/images/thumb/Megalodon_Tooth.png/64px-Megalodon_Tooth.png?aba54f',
             'Spinosaurus Sail': 'https://ark.wiki.gg/images/thumb/Spinosaurus_Sail.png/64px-Spinosaurus_Sail.png?31f554',
+            'Therizino Claws': 'https://ark.wiki.gg/images/thumb/Therizino_Claws.png/64px-Therizino_Claws.png',
             'Thylacoleo Hook': 'https://ark.wiki.gg/images/thumb/Thylacoleo_Hook-Claw.png/64px-Thylacoleo_Hook-Claw.png?f676f1',
+            'Thylacoleo Hook-Claw': 'https://ark.wiki.gg/images/thumb/Thylacoleo_Hook-Claw.png/64px-Thylacoleo_Hook-Claw.png?f676f1',
             'Tyrannosaurus Arm': 'https://ark.wiki.gg/images/thumb/Tyrannosaurus_Arm.png/64px-Tyrannosaurus_Arm.png?89c018',
             'Allosaurus Brain': 'https://ark.wiki.gg/images/thumb/Allosaurus_Brain.png/64px-Allosaurus_Brain.png?5d7817',
             'Basilosaurus Blubber': 'https://ark.wiki.gg/images/thumb/Basilosaurus_Blubber.png/64px-Basilosaurus_Blubber.png?c0f2bc',
@@ -798,13 +801,27 @@
             'Alpha Mosasaur Tooth': 'https://ark.wiki.gg/images/thumb/Alpha_Mosasaur_Tooth.png/64px-Alpha_Mosasaur_Tooth.png?650b17',
             'Alpha Tusoteuthis Eye': 'https://ark.wiki.gg/images/thumb/Alpha_Tusoteuthis_Eye.png/64px-Alpha_Tusoteuthis_Eye.png?f9f7c6',
             'Alpha Leedsichthys Blubber': 'https://ark.wiki.gg/images/thumb/Alpha_Leedsichthys_Blubber.png/64px-Alpha_Leedsichthys_Blubber.png?f2561e',
+            'Basilisk Scale': 'https://ark.wiki.gg/images/thumb/Basilisk_Scale.png/64px-Basilisk_Scale.png',
+            'Reaper Pheromone Gland': 'https://ark.wiki.gg/images/thumb/Reaper_Pheromone_Gland.png/64px-Reaper_Pheromone_Gland.png',
+            'Rock Drake Feather': 'https://ark.wiki.gg/images/thumb/Rock_Drake_Feather.png/64px-Rock_Drake_Feather.png',
             'Alpha Basilisk Fang': 'https://ark.wiki.gg/images/thumb/Alpha_Basilisk_Fang.png/64px-Alpha_Basilisk_Fang.png?80bcf1',
+            'Alpha Karkinos Claw': 'https://ark.wiki.gg/images/thumb/Alpha_Karkinos_Claw.png/64px-Alpha_Karkinos_Claw.png',
+            'Alpha Reaper King Barb': 'https://ark.wiki.gg/images/thumb/Alpha_Reaper_King_Barb.png/64px-Alpha_Reaper_King_Barb.png',
+            'Fire Talon': 'https://ark.wiki.gg/images/thumb/Fire_Talon.png/64px-Fire_Talon.png?7573c0',
+            'Lightning Talon': 'https://ark.wiki.gg/images/thumb/Lightning_Talon.png/64px-Lightning_Talon.png',
+            'Poison Talon': 'https://ark.wiki.gg/images/thumb/Poison_Talon.png/64px-Poison_Talon.png',
             'Wyvern Talon': 'https://ark.wiki.gg/images/thumb/Fire_Talon.png/64px-Fire_Talon.png?7573c0',
             'Nameless Venom': 'https://ark.wiki.gg/images/thumb/Nameless_Venom.png/64px-Nameless_Venom.png?c25036',
             'Reaper King Barb': 'https://ark.wiki.gg/images/thumb/Alpha_Reaper_King_Barb.png/64px-Alpha_Reaper_King_Barb.png?5402f7',
+            'Corrupt Heart': 'https://ark.wiki.gg/images/thumb/Corrupt_Heart.png/64px-Corrupt_Heart.png',
             'Forest Titan Trophy': 'https://ark.wiki.gg/images/thumb/Forest_Titan_Trophy.png/64px-Forest_Titan_Trophy.png?6813d7',
             'Ice Titan Trophy': 'https://ark.wiki.gg/images/thumb/Ice_Titan_Trophy.png/64px-Ice_Titan_Trophy.png?6d6b67',
-            'Desert Titan Trophy': 'https://ark.wiki.gg/images/thumb/Desert_Titan_Trophy.png/64px-Desert_Titan_Trophy.png?7500aa'
+            'Desert Titan Trophy': 'https://ark.wiki.gg/images/thumb/Desert_Titan_Trophy.png/64px-Desert_Titan_Trophy.png?7500aa',
+            'King Titan Trophy (Gamma)': 'https://ark.wiki.gg/images/thumb/Gamma_King_Titan_Trophy.png/64px-Gamma_King_Titan_Trophy.png',
+            'King Titan Trophy (Beta)': 'https://ark.wiki.gg/images/thumb/Beta_King_Titan_Trophy.png/64px-Beta_King_Titan_Trophy.png',
+            'Primal Crystal': 'https://ark.wiki.gg/images/thumb/Primal_Crystal.png/64px-Primal_Crystal.png',
+            'Crystal Talon': 'https://ark.wiki.gg/images/thumb/Crystal_Talon.png/64px-Crystal_Talon.png',
+            'Alpha Crystal Talon': 'https://ark.wiki.gg/images/thumb/Alpha_Crystal_Talon.png/64px-Alpha_Crystal_Talon.png'
         };
 
         const islandBosses = [
@@ -890,10 +907,11 @@
                             { name: 'Artifact of the Brute', req: 1 },
                             { name: 'Artifact of the Devourer', req: 1 },
                             { name: 'Artifact of the Pack', req: 1 },
+                            { name: 'Megalania Toxin', req: 5 },
                             { name: 'Megalodon Tooth', req: 5 },
                             { name: 'Spinosaurus Sail', req: 5 },
-                            { name: 'Thylacoleo Hook', req: 5 },
-                            { name: 'Tyrannosaurus Arm', req: 5 }
+                            { name: 'Therizino Claws', req: 5 },
+                            { name: 'Thylacoleo Hook-Claw', req: 5 }
                         ]
                     },
                     {
@@ -906,10 +924,11 @@
                             { name: 'Artifact of the Brute', req: 1 },
                             { name: 'Artifact of the Devourer', req: 1 },
                             { name: 'Artifact of the Pack', req: 1 },
+                            { name: 'Megalania Toxin', req: 10 },
                             { name: 'Megalodon Tooth', req: 10 },
                             { name: 'Spinosaurus Sail', req: 10 },
-                            { name: 'Thylacoleo Hook', req: 10 },
-                            { name: 'Tyrannosaurus Arm', req: 10 }
+                            { name: 'Therizino Claws', req: 10 },
+                            { name: 'Thylacoleo Hook-Claw', req: 10 }
                         ]
                     }
                 ]
@@ -947,9 +966,9 @@
                             { name: 'Artifact of the Strong', req: 1 },
                             { name: 'Allosaurus Brain', req: 5 },
                             { name: 'Basilosaurus Blubber', req: 5 },
-                            { name: 'Giganotosaurus Heart', req: 5 },
-                            { name: 'Megalania Toxin', req: 5 },
+                            { name: 'Giganotosaurus Heart', req: 1 },
                             { name: 'Tusoteuthis Tentacle', req: 5 },
+                            { name: 'Tyrannosaurus Arm', req: 5 },
                             { name: 'Yutyrannus Lungs', req: 5 }
                         ]
                     },
@@ -964,11 +983,11 @@
                             { name: 'Artifact of the Immune', req: 1 },
                             { name: 'Artifact of the Skylord', req: 1 },
                             { name: 'Artifact of the Strong', req: 1 },
-                            { name: 'Allosaurus Brain', req: 15 },
+                            { name: 'Allosaurus Brain', req: 10 },
                             { name: 'Basilosaurus Blubber', req: 10 },
                             { name: 'Giganotosaurus Heart', req: 2 },
-                            { name: 'Megalania Toxin', req: 10 },
                             { name: 'Tusoteuthis Tentacle', req: 10 },
+                            { name: 'Tyrannosaurus Arm', req: 15 },
                             { name: 'Yutyrannus Lungs', req: 10 }
                         ]
                     }
@@ -1031,29 +1050,6 @@
             }
         ];
 
-        function buildStandardBossSet(bossId, bossName, shortName, icon, accent, artNames, tribNames) {
-            return [
-                {
-                    id: bossId,
-                    name: bossName,
-                    shortName,
-                    icon,
-                    accent,
-                    difficulties: ['gamma', 'beta', 'alpha'].map((key, idx) => ({
-                        key,
-                        label: key.charAt(0).toUpperCase() + key.slice(1),
-                        fullLabel: `Dificultad ${key.charAt(0).toUpperCase() + key.slice(1)}`,
-                        barClass: idx === 0 ? 'bg-emerald-500' : idx === 1 ? 'bg-sky-500' : 'bg-rose-500',
-                        titleClass: idx === 0 ? 'text-emerald-400' : idx === 1 ? 'text-sky-400' : 'text-rose-400',
-                        reqs: [
-                            ...artNames.map(n => ({ name: n, req: 1 })),
-                            ...tribNames.map(t => ({ name: t.name, req: t.base * (idx + 1) }))
-                        ]
-                    }))
-                }
-            ];
-        }
-
         const arkMaps = [
             {
                 id: 'the-island',
@@ -1078,7 +1074,8 @@
                     { name: 'Titanoboa Venom', category: 'tributos', icon: 'fa-flask' },
                     { name: 'Megalodon Tooth', category: 'tributos', icon: 'fa-tooth' },
                     { name: 'Spinosaurus Sail', category: 'tributos', icon: 'fa-bone' },
-                    { name: 'Thylacoleo Hook', category: 'tributos', icon: 'fa-claw-marks' },
+                    { name: 'Therizino Claws', category: 'tributos', icon: 'fa-claw-marks' },
+                    { name: 'Thylacoleo Hook-Claw', category: 'tributos', icon: 'fa-claw-marks' },
                     { name: 'Tyrannosaurus Arm', category: 'tributos', icon: 'fa-bone' },
                     { name: 'Allosaurus Brain', category: 'tributos', icon: 'fa-brain' },
                     { name: 'Basilosaurus Blubber', category: 'tributos', icon: 'fa-droplet' },
@@ -1109,18 +1106,69 @@
                 name: 'Scorched Earth',
                 subtitle: 'Dunas de Fuego • Mantícora',
                 gradient: 'from-amber-950 via-orange-900 to-yellow-950',
-                bosses: buildStandardBossSet(
-                    'manticore', 'Mantícora', 'Mantícora', 'fa-dragon', '#fbbf24',
-                    ['Artifact of the Crag', 'Artifact of the Destroyer', 'Artifact of the Gatekeeper'],
-                    [{ name: 'Megalania Toxin', base: 5 }, { name: 'Sauropod Vertebra', base: 5 }, { name: 'Wyvern Talon', base: 5 }]
-                ),
+                bosses: [
+                    {
+                        id: 'manticore',
+                        name: 'Mantícora',
+                        shortName: 'Mantícora',
+                        icon: 'fa-dragon',
+                        accent: '#fbbf24',
+                        difficulties: [
+                            {
+                                key: 'gamma',
+                                label: 'Gamma',
+                                fullLabel: 'Dificultad Gamma',
+                                barClass: 'bg-emerald-500',
+                                titleClass: 'text-emerald-400',
+                                reqs: [
+                                    { name: 'Artifact of the Crag', req: 1 },
+                                    { name: 'Artifact of the Destroyer', req: 1 },
+                                    { name: 'Artifact of the Gatekeeper', req: 1 },
+                                    { name: 'Fire Talon', req: 2 },
+                                    { name: 'Lightning Talon', req: 2 },
+                                    { name: 'Poison Talon', req: 2 }
+                                ]
+                            },
+                            {
+                                key: 'beta',
+                                label: 'Beta',
+                                fullLabel: 'Dificultad Beta',
+                                barClass: 'bg-sky-500',
+                                titleClass: 'text-sky-400',
+                                reqs: [
+                                    { name: 'Artifact of the Crag', req: 1 },
+                                    { name: 'Artifact of the Destroyer', req: 1 },
+                                    { name: 'Artifact of the Gatekeeper', req: 1 },
+                                    { name: 'Fire Talon', req: 10 },
+                                    { name: 'Lightning Talon', req: 10 },
+                                    { name: 'Poison Talon', req: 10 }
+                                ]
+                            },
+                            {
+                                key: 'alpha',
+                                label: 'Alpha',
+                                fullLabel: 'Dificultad Alpha',
+                                barClass: 'bg-rose-500',
+                                titleClass: 'text-rose-400',
+                                reqs: [
+                                    { name: 'Artifact of the Crag', req: 1 },
+                                    { name: 'Artifact of the Destroyer', req: 1 },
+                                    { name: 'Artifact of the Gatekeeper', req: 1 },
+                                    { name: 'Fire Talon', req: 20 },
+                                    { name: 'Lightning Talon', req: 20 },
+                                    { name: 'Poison Talon', req: 20 }
+                                ]
+                            }
+                        ]
+                    }
+                ],
                 inventory: [
                     { name: 'Artifact of the Crag', category: 'artefactos', img: 'img/artifacts/Crag.jpg' },
                     { name: 'Artifact of the Destroyer', category: 'artefactos', img: 'img/artifacts/Destroyer.jpg' },
                     { name: 'Artifact of the Gatekeeper', category: 'artefactos', img: 'img/artifacts/Gatekeeper.jpg' },
-                    { name: 'Megalania Toxin', category: 'tributos', icon: 'fa-flask' },
-                    { name: 'Sauropod Vertebra', category: 'tributos', icon: 'fa-bone' },
-                    { name: 'Wyvern Talon', category: 'tributos', icon: 'fa-feather' }
+                    { name: 'Fire Talon', category: 'tributos', icon: 'fa-feather' },
+                    { name: 'Lightning Talon', category: 'tributos', icon: 'fa-bolt' },
+                    { name: 'Poison Talon', category: 'tributos', icon: 'fa-flask' }
                 ]
             },
             {
@@ -1128,7 +1176,10 @@
                 name: 'The Center',
                 subtitle: 'Islas Flotantes • Arena Doble',
                 gradient: 'from-cyan-950 via-blue-900 to-emerald-950',
-                bosses: islandBosses.slice(0, 2),
+                bosses: [
+                    islandBosses[0],
+                    islandBosses[1]
+                ],
                 inventory: [
                     { name: 'Artifact of the Clever', category: 'artefactos', img: 'img/artifacts/Clever.jpg' },
                     { name: 'Artifact of the Hunter', category: 'artefactos', img: 'img/artifacts/Hunter.jpg' },
@@ -1140,10 +1191,11 @@
                     { name: 'Sarcosuchus Skin', category: 'tributos', icon: 'fa-skull' },
                     { name: 'Sauropod Vertebra', category: 'tributos', icon: 'fa-bone' },
                     { name: 'Titanoboa Venom', category: 'tributos', icon: 'fa-flask' },
+                    { name: 'Megalania Toxin', category: 'tributos', icon: 'fa-flask' },
                     { name: 'Megalodon Tooth', category: 'tributos', icon: 'fa-tooth' },
                     { name: 'Spinosaurus Sail', category: 'tributos', icon: 'fa-bone' },
-                    { name: 'Thylacoleo Hook', category: 'tributos', icon: 'fa-claw-marks' },
-                    { name: 'Tyrannosaurus Arm', category: 'tributos', icon: 'fa-bone' }
+                    { name: 'Therizino Claws', category: 'tributos', icon: 'fa-claw-marks' },
+                    { name: 'Thylacoleo Hook-Claw', category: 'tributos', icon: 'fa-claw-marks' }
                 ]
             },
             {
@@ -1151,36 +1203,193 @@
                 name: 'Aberration',
                 subtitle: 'Profundidades • Rockwell',
                 gradient: 'from-purple-950 via-fuchsia-950 to-indigo-950',
-                bosses: buildStandardBossSet(
-                    'rockwell', 'Rockwell', 'Rockwell', 'fa-biohazard', '#e879f9',
-                    ['Artifact of the Depths', 'Artifact of the Shadows', 'Artifact of the Stalker'],
-                    [{ name: 'Nameless Venom', base: 5 }, { name: 'Reaper King Barb', base: 2 }]
-                ),
+                bosses: [
+                    {
+                        id: 'rockwell',
+                        name: 'Rockwell',
+                        shortName: 'Rockwell',
+                        icon: 'fa-biohazard',
+                        accent: '#e879f9',
+                        difficulties: [
+                            {
+                                key: 'gamma',
+                                label: 'Gamma',
+                                fullLabel: 'Dificultad Gamma',
+                                barClass: 'bg-emerald-500',
+                                titleClass: 'text-emerald-400',
+                                reqs: [
+                                    { name: 'Artifact of the Depths', req: 1 },
+                                    { name: 'Artifact of the Shadows', req: 1 },
+                                    { name: 'Artifact of the Stalker', req: 1 }
+                                ]
+                            },
+                            {
+                                key: 'beta',
+                                label: 'Beta',
+                                fullLabel: 'Dificultad Beta',
+                                barClass: 'bg-sky-500',
+                                titleClass: 'text-sky-400',
+                                reqs: [
+                                    { name: 'Artifact of the Depths', req: 1 },
+                                    { name: 'Artifact of the Shadows', req: 1 },
+                                    { name: 'Artifact of the Stalker', req: 1 },
+                                    { name: 'Basilisk Scale', req: 4 },
+                                    { name: 'Nameless Venom', req: 12 },
+                                    { name: 'Reaper Pheromone Gland', req: 2 },
+                                    { name: 'Rock Drake Feather', req: 2 }
+                                ]
+                            },
+                            {
+                                key: 'alpha',
+                                label: 'Alpha',
+                                fullLabel: 'Dificultad Alpha',
+                                barClass: 'bg-rose-500',
+                                titleClass: 'text-rose-400',
+                                reqs: [
+                                    { name: 'Artifact of the Depths', req: 1 },
+                                    { name: 'Artifact of the Shadows', req: 1 },
+                                    { name: 'Artifact of the Stalker', req: 1 },
+                                    { name: 'Basilisk Scale', req: 8 },
+                                    { name: 'Nameless Venom', req: 20 },
+                                    { name: 'Reaper Pheromone Gland', req: 7 },
+                                    { name: 'Rock Drake Feather', req: 7 },
+                                    { name: 'Alpha Basilisk Fang', req: 1 },
+                                    { name: 'Alpha Karkinos Claw', req: 1 },
+                                    { name: 'Alpha Reaper King Barb', req: 1 }
+                                ]
+                            }
+                        ]
+                    }
+                ],
                 inventory: [
                     { name: 'Artifact of the Depths', category: 'artefactos', img: 'img/artifacts/Depths.jpg' },
                     { name: 'Artifact of the Shadows', category: 'artefactos', img: 'img/artifacts/Shadows.jpg' },
                     { name: 'Artifact of the Stalker', category: 'artefactos', img: 'img/artifacts/Stalker.jpg' },
+                    { name: 'Basilisk Scale', category: 'tributos', icon: 'fa-shield' },
                     { name: 'Nameless Venom', category: 'tributos', icon: 'fa-flask' },
-                    { name: 'Reaper King Barb', category: 'tributos', icon: 'fa-skull' }
+                    { name: 'Reaper Pheromone Gland', category: 'tributos', icon: 'fa-flask' },
+                    { name: 'Rock Drake Feather', category: 'tributos', icon: 'fa-feather' },
+                    { name: 'Alpha Basilisk Fang', category: 'tributos', icon: 'fa-crown' },
+                    { name: 'Alpha Karkinos Claw', category: 'tributos', icon: 'fa-crown' },
+                    { name: 'Alpha Reaper King Barb', category: 'tributos', icon: 'fa-crown' }
                 ]
             },
             {
                 id: 'extinction',
                 name: 'Extinction',
-                subtitle: 'Tierra Devastada • Rey Titán',
+                subtitle: 'Tierra Devastada • Titanes y Rey Titán',
                 gradient: 'from-slate-900 via-zinc-800 to-purple-950',
-                bosses: buildStandardBossSet(
-                    'king-titan', 'Rey Titán', 'Rey Titán', 'fa-chess-king', '#a78bfa',
-                    ['Artifact of the Chaos', 'Artifact of the Growth', 'Artifact of the Void'],
-                    [{ name: 'Forest Titan Trophy', base: 1 }, { name: 'Ice Titan Trophy', base: 1 }, { name: 'Desert Titan Trophy', base: 1 }]
-                ),
+                bosses: [
+                    {
+                        id: 'desert-titan',
+                        name: 'Desert Titan',
+                        shortName: 'Desert Titan',
+                        icon: 'fa-wind',
+                        accent: '#fbbf24',
+                        checkOnly: true,
+                        note: 'Titán de mundo abierto (sin requisitos de portal)',
+                        difficulties: []
+                    },
+                    {
+                        id: 'forest-titan',
+                        name: 'Forest Titan',
+                        shortName: 'Forest Titan',
+                        icon: 'fa-tree',
+                        accent: '#4ade80',
+                        checkOnly: true,
+                        note: 'Titán de mundo abierto (sin requisitos de portal)',
+                        difficulties: []
+                    },
+                    {
+                        id: 'ice-titan',
+                        name: 'Ice Titan',
+                        shortName: 'Ice Titan',
+                        icon: 'fa-icicles',
+                        accent: '#38bdf8',
+                        checkOnly: true,
+                        note: 'Titán de mundo abierto (sin requisitos de portal)',
+                        difficulties: []
+                    },
+                    {
+                        id: 'wandering-king-titan',
+                        name: 'Wandering King Titan',
+                        shortName: 'Wandering King Titan',
+                        icon: 'fa-skull-crossbones',
+                        accent: '#f87171',
+                        checkOnly: true,
+                        note: 'World Boss aleatorio del Wasteland (sin requisitos de portal)',
+                        difficulties: []
+                    },
+                    {
+                        id: 'king-titan',
+                        name: 'King Titan',
+                        shortName: 'King Titan',
+                        icon: 'fa-chess-king',
+                        accent: '#a78bfa',
+                        difficulties: [
+                            {
+                                key: 'gamma',
+                                label: 'Gamma',
+                                fullLabel: 'Dificultad Gamma',
+                                barClass: 'bg-emerald-500',
+                                titleClass: 'text-emerald-400',
+                                reqs: [
+                                    { name: 'Alpha Tyrannosaur Tooth', req: 5 },
+                                    { name: 'Corrupt Heart', req: 150 },
+                                    { name: 'Titanoboa Venom', req: 10 },
+                                    { name: 'Desert Titan Trophy', req: 1 },
+                                    { name: 'Forest Titan Trophy', req: 1 },
+                                    { name: 'Ice Titan Trophy', req: 1 }
+                                ]
+                            },
+                            {
+                                key: 'beta',
+                                label: 'Beta',
+                                fullLabel: 'Dificultad Beta',
+                                barClass: 'bg-sky-500',
+                                titleClass: 'text-sky-400',
+                                reqs: [
+                                    { name: 'Alpha Tyrannosaur Tooth', req: 10 },
+                                    { name: 'Corrupt Heart', req: 300 },
+                                    { name: 'Titanoboa Venom', req: 20 },
+                                    { name: 'Desert Titan Trophy', req: 1 },
+                                    { name: 'Forest Titan Trophy', req: 1 },
+                                    { name: 'Ice Titan Trophy', req: 1 },
+                                    { name: 'King Titan Trophy (Gamma)', req: 1 }
+                                ]
+                            },
+                            {
+                                key: 'alpha',
+                                label: 'Alpha',
+                                fullLabel: 'Dificultad Alpha',
+                                barClass: 'bg-rose-500',
+                                titleClass: 'text-rose-400',
+                                reqs: [
+                                    { name: 'Alpha Tyrannosaur Tooth', req: 10 },
+                                    { name: 'Corrupt Heart', req: 300 },
+                                    { name: 'Giganotosaurus Heart', req: 20 },
+                                    { name: 'Spinosaurus Sail', req: 20 },
+                                    { name: 'Titanoboa Venom', req: 20 },
+                                    { name: 'Desert Titan Trophy', req: 1 },
+                                    { name: 'Forest Titan Trophy', req: 1 },
+                                    { name: 'Ice Titan Trophy', req: 1 },
+                                    { name: 'King Titan Trophy (Beta)', req: 1 }
+                                ]
+                            }
+                        ]
+                    }
+                ],
                 inventory: [
-                    { name: 'Artifact of the Chaos', category: 'artefactos', img: 'img/artifacts/Chaos.jpg' },
-                    { name: 'Artifact of the Growth', category: 'artefactos', img: 'img/artifacts/Growth.jpg' },
-                    { name: 'Artifact of the Void', category: 'artefactos', img: 'img/artifacts/Void.jpg' },
+                    { name: 'Alpha Tyrannosaur Tooth', category: 'tributos', icon: 'fa-crown' },
+                    { name: 'Corrupt Heart', category: 'tributos', icon: 'fa-heart' },
+                    { name: 'Giganotosaurus Heart', category: 'tributos', icon: 'fa-heart' },
+                    { name: 'Spinosaurus Sail', category: 'tributos', icon: 'fa-bone' },
+                    { name: 'Titanoboa Venom', category: 'tributos', icon: 'fa-flask' },
+                    { name: 'Desert Titan Trophy', category: 'tributos', icon: 'fa-trophy' },
                     { name: 'Forest Titan Trophy', category: 'tributos', icon: 'fa-trophy' },
                     { name: 'Ice Titan Trophy', category: 'tributos', icon: 'fa-trophy' },
-                    { name: 'Desert Titan Trophy', category: 'tributos', icon: 'fa-trophy' }
+                    { name: 'King Titan Trophy (Gamma)', category: 'tributos', icon: 'fa-trophy' },
+                    { name: 'King Titan Trophy (Beta)', category: 'tributos', icon: 'fa-trophy' }
                 ]
             },
             {
@@ -1299,12 +1508,451 @@
                     { name: 'Tusoteuthis Tentacle', category: 'tributos', icon: 'fa-water' }
                 ]
             },
-            { id: 'valguero', name: 'Valguero', subtitle: 'Acantilados Blancos', gradient: 'from-teal-950 via-emerald-950 to-stone-900', bosses: islandBosses.slice(0, 3), inventory: [] },
-            { id: 'crystal-isles', name: 'Crystal Isles', subtitle: 'Islas de Cristal', gradient: 'from-pink-950 via-rose-950 to-indigo-950', bosses: islandBosses.slice(0, 1), inventory: [] },
-            { id: 'genesis-1', name: 'Genesis: Parte 1', subtitle: 'Simulación HLN-A', gradient: 'from-blue-950 via-indigo-950 to-cyan-950', bosses: islandBosses.slice(0, 1), inventory: [] },
-            { id: 'genesis-2', name: 'Genesis: Parte 2', subtitle: 'Nave Colonial', gradient: 'from-violet-950 via-purple-900 to-emerald-950', bosses: islandBosses.slice(0, 1), inventory: [] },
-            { id: 'fjordur', name: 'Fjordur', subtitle: 'Reinos Mitológicos', gradient: 'from-sky-950 via-slate-900 to-emerald-950', bosses: islandBosses.slice(0, 3), inventory: [] },
-            { id: 'lost-island', name: 'Lost Island', subtitle: 'Ruinas Perdidas', gradient: 'from-lime-950 via-emerald-950 to-amber-950', bosses: islandBosses.slice(0, 3), inventory: [] }
+            {
+                id: 'valguero',
+                name: 'Valguero',
+                subtitle: 'Acantilados Blancos • Broodmother y Grendel',
+                gradient: 'from-teal-950 via-emerald-950 to-stone-900',
+                bosses: [
+                    islandBosses[0],
+                    {
+                        id: 'grendel',
+                        name: 'Grendel',
+                        shortName: 'Grendel',
+                        icon: 'fa-dragon',
+                        accent: '#f59e0b',
+                        difficulties: [
+                            {
+                                key: 'gamma',
+                                label: 'Gamma',
+                                fullLabel: 'Dificultad Gamma',
+                                barClass: 'bg-emerald-500',
+                                titleClass: 'text-emerald-400',
+                                reqs: [
+                                    { name: 'Artifact of the Devourer', req: 1 },
+                                    { name: 'Artifact of the Pack', req: 1 },
+                                    { name: 'Artifact of the Skylord', req: 1 },
+                                    { name: 'Allosaurus Brain', req: 5 },
+                                    { name: 'Argentavis Talon', req: 5 },
+                                    { name: 'Sauropod Vertebra', req: 5 },
+                                    { name: 'Sarcosuchus Skin', req: 5 },
+                                    { name: 'Titanoboa Venom', req: 5 }
+                                ]
+                            },
+                            {
+                                key: 'beta',
+                                label: 'Beta',
+                                fullLabel: 'Dificultad Beta',
+                                barClass: 'bg-sky-500',
+                                titleClass: 'text-sky-400',
+                                reqs: [
+                                    { name: 'Artifact of the Cunning', req: 1 },
+                                    { name: 'Artifact of the Immune', req: 1 },
+                                    { name: 'Artifact of the Strong', req: 1 },
+                                    { name: 'Allosaurus Brain', req: 10 },
+                                    { name: 'Argentavis Talon', req: 8 },
+                                    { name: 'Sauropod Vertebra', req: 8 },
+                                    { name: 'Sarcosuchus Skin', req: 8 },
+                                    { name: 'Titanoboa Venom', req: 5 },
+                                    { name: 'Tyrannosaurus Arm', req: 10 }
+                                ]
+                            },
+                            {
+                                key: 'alpha',
+                                label: 'Alpha',
+                                fullLabel: 'Dificultad Alpha',
+                                barClass: 'bg-rose-500',
+                                titleClass: 'text-rose-400',
+                                reqs: [
+                                    { name: 'Artifact of the Brute', req: 1 },
+                                    { name: 'Artifact of the Crag', req: 1 },
+                                    { name: 'Artifact of the Destroyer', req: 1 },
+                                    { name: 'Artifact of the Gatekeeper', req: 1 },
+                                    { name: 'Allosaurus Brain', req: 15 },
+                                    { name: 'Argentavis Talon', req: 15 },
+                                    { name: 'Giganotosaurus Heart', req: 2 },
+                                    { name: 'Sarcosuchus Skin', req: 10 },
+                                    { name: 'Titanoboa Venom', req: 10 },
+                                    { name: 'Tyrannosaurus Arm', req: 15 }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                inventory: [
+                    { name: 'Artifact of the Clever', category: 'artefactos', img: 'img/artifacts/Clever.jpg' },
+                    { name: 'Artifact of the Hunter', category: 'artefactos', img: 'img/artifacts/Hunter.jpg' },
+                    { name: 'Artifact of the Massive', category: 'artefactos', img: 'img/artifacts/Massive.jpg' },
+                    { name: 'Artifact of the Brute', category: 'artefactos', img: 'img/artifacts/Brute.jpg' },
+                    { name: 'Artifact of the Crag', category: 'artefactos', img: 'img/artifacts/Crag.jpg' },
+                    { name: 'Artifact of the Cunning', category: 'artefactos', img: 'img/artifacts/Cunning.jpg' },
+                    { name: 'Artifact of the Destroyer', category: 'artefactos', img: 'img/artifacts/Destroyer.jpg' },
+                    { name: 'Artifact of the Devourer', category: 'artefactos', img: 'img/artifacts/Devourer.jpg' },
+                    { name: 'Artifact of the Gatekeeper', category: 'artefactos', img: 'img/artifacts/Gatekeeper.jpg' },
+                    { name: 'Artifact of the Immune', category: 'artefactos', img: 'img/artifacts/Immune.jpg' },
+                    { name: 'Artifact of the Pack', category: 'artefactos', img: 'img/artifacts/Pack.jpg' },
+                    { name: 'Artifact of the Skylord', category: 'artefactos', img: 'img/artifacts/Skylord.jpg' },
+                    { name: 'Artifact of the Strong', category: 'artefactos', img: 'img/artifacts/Strong.jpg' },
+                    { name: 'Allosaurus Brain', category: 'tributos', icon: 'fa-brain' },
+                    { name: 'Argentavis Talon', category: 'tributos', icon: 'fa-feather' },
+                    { name: 'Giganotosaurus Heart', category: 'tributos', icon: 'fa-heart' },
+                    { name: 'Sauropod Vertebra', category: 'tributos', icon: 'fa-bone' },
+                    { name: 'Sarcosuchus Skin', category: 'tributos', icon: 'fa-skull' },
+                    { name: 'Titanoboa Venom', category: 'tributos', icon: 'fa-flask' },
+                    { name: 'Tyrannosaurus Arm', category: 'tributos', icon: 'fa-bone' }
+                ]
+            },
+            {
+                id: 'crystal-isles',
+                name: 'Crystal Isles',
+                subtitle: 'Islas de Cristal • Crystal Wyvern Queen',
+                gradient: 'from-pink-950 via-rose-950 to-indigo-950',
+                bosses: [
+                    {
+                        id: 'crystal-wyvern-queen',
+                        name: 'Crystal Wyvern Queen',
+                        shortName: 'Crystal Wyvern Queen',
+                        icon: 'fa-dragon',
+                        accent: '#f472b6',
+                        difficulties: [
+                            {
+                                key: 'gamma',
+                                label: 'Gamma',
+                                fullLabel: 'Dificultad Gamma',
+                                barClass: 'bg-emerald-500',
+                                titleClass: 'text-emerald-400',
+                                reqs: [
+                                    { name: 'Primal Crystal', req: 10 },
+                                    { name: 'Crystal Talon', req: 5 },
+                                    { name: 'Alpha Crystal Talon', req: 1 },
+                                    { name: 'Artifact of the Massive', req: 1 },
+                                    { name: 'Artifact of the Devious', req: 1 },
+                                    { name: 'Artifact of the Skylord', req: 1 },
+                                    { name: 'Artifact of the Immune', req: 1 },
+                                    { name: 'Artifact of the Brute', req: 1 }
+                                ]
+                            },
+                            {
+                                key: 'beta',
+                                label: 'Beta',
+                                fullLabel: 'Dificultad Beta',
+                                barClass: 'bg-sky-500',
+                                titleClass: 'text-sky-400',
+                                reqs: [
+                                    { name: 'Primal Crystal', req: 20 },
+                                    { name: 'Crystal Talon', req: 10 },
+                                    { name: 'Alpha Crystal Talon', req: 3 },
+                                    { name: 'Artifact of the Depths', req: 1 },
+                                    { name: 'Artifact of the Hunter', req: 1 },
+                                    { name: 'Artifact of the Clever', req: 1 },
+                                    { name: 'Artifact of the Devourer', req: 1 },
+                                    { name: 'Artifact of the Strong', req: 1 },
+                                    { name: 'Artifact of the Cunning', req: 1 }
+                                ]
+                            },
+                            {
+                                key: 'alpha',
+                                label: 'Alpha',
+                                fullLabel: 'Dificultad Alpha',
+                                barClass: 'bg-rose-500',
+                                titleClass: 'text-rose-400',
+                                reqs: [
+                                    { name: 'Primal Crystal', req: 30 },
+                                    { name: 'Crystal Talon', req: 15 },
+                                    { name: 'Alpha Crystal Talon', req: 5 },
+                                    { name: 'Artifact of the Pack', req: 1 },
+                                    { name: 'Artifact of the Shadows', req: 1 },
+                                    { name: 'Artifact of the Stalker', req: 1 },
+                                    { name: 'Artifact of the Lost', req: 1 },
+                                    { name: 'Artifact of the Gatekeeper', req: 1 },
+                                    { name: 'Artifact of the Crag', req: 1 },
+                                    { name: 'Artifact of the Destroyer', req: 1 }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                inventory: [
+                    { name: 'Primal Crystal', category: 'tributos', icon: 'fa-gem' },
+                    { name: 'Crystal Talon', category: 'tributos', icon: 'fa-feather' },
+                    { name: 'Alpha Crystal Talon', category: 'tributos', icon: 'fa-crown' },
+                    { name: 'Artifact of the Massive', category: 'artefactos', img: 'img/artifacts/Massive.jpg' },
+                    { name: 'Artifact of the Devious', category: 'artefactos', img: 'img/artifacts/Devious.jpg' },
+                    { name: 'Artifact of the Skylord', category: 'artefactos', img: 'img/artifacts/Skylord.jpg' },
+                    { name: 'Artifact of the Immune', category: 'artefactos', img: 'img/artifacts/Immune.jpg' },
+                    { name: 'Artifact of the Brute', category: 'artefactos', img: 'img/artifacts/Brute.jpg' },
+                    { name: 'Artifact of the Depths', category: 'artefactos', img: 'img/artifacts/Depths.jpg' },
+                    { name: 'Artifact of the Hunter', category: 'artefactos', img: 'img/artifacts/Hunter.jpg' },
+                    { name: 'Artifact of the Clever', category: 'artefactos', img: 'img/artifacts/Clever.jpg' },
+                    { name: 'Artifact of the Devourer', category: 'artefactos', img: 'img/artifacts/Devourer.jpg' },
+                    { name: 'Artifact of the Strong', category: 'artefactos', img: 'img/artifacts/Strong.jpg' },
+                    { name: 'Artifact of the Cunning', category: 'artefactos', img: 'img/artifacts/Cunning.jpg' },
+                    { name: 'Artifact of the Pack', category: 'artefactos', img: 'img/artifacts/Pack.jpg' },
+                    { name: 'Artifact of the Shadows', category: 'artefactos', img: 'img/artifacts/Shadows.jpg' },
+                    { name: 'Artifact of the Stalker', category: 'artefactos', img: 'img/artifacts/Stalker.jpg' },
+                    { name: 'Artifact of the Lost', category: 'artefactos', img: 'img/artifacts/Lost.jpg' },
+                    { name: 'Artifact of the Gatekeeper', category: 'artefactos', img: 'img/artifacts/Gatekeeper.jpg' },
+                    { name: 'Artifact of the Crag', category: 'artefactos', img: 'img/artifacts/Crag.jpg' },
+                    { name: 'Artifact of the Destroyer', category: 'artefactos', img: 'img/artifacts/Destroyer.jpg' }
+                ]
+            },
+            {
+                id: 'genesis-1',
+                name: 'Genesis: Parte 1',
+                subtitle: 'Simulación HLN-A • Moeder y Corrupted Master Controller',
+                gradient: 'from-blue-950 via-indigo-950 to-cyan-950',
+                bosses: [
+                    {
+                        id: 'moeder',
+                        name: 'Moeder, Master of the Ocean',
+                        shortName: 'Moeder',
+                        icon: 'fa-water',
+                        accent: '#38bdf8',
+                        checkOnly: true,
+                        note: 'Se inicia como misión "One Tough Moeder" desde el Mission Dispatcher (sin artefactos ni tributos)',
+                        difficulties: []
+                    },
+                    {
+                        id: 'corrupted-master-controller',
+                        name: 'Corrupted Master Controller',
+                        shortName: 'Master Controller',
+                        icon: 'fa-microchip',
+                        accent: '#f97316',
+                        checkOnly: true,
+                        note: 'Protocolo de Llegada con HLN-A (Gamma: 58 misiones · Beta: 116 misiones · Alpha: 168 misiones)',
+                        difficulties: []
+                    }
+                ],
+                inventory: []
+            },
+            {
+                id: 'genesis-2',
+                name: 'Genesis: Parte 2',
+                subtitle: 'Nave Colonial • Rockwell Prime',
+                gradient: 'from-violet-950 via-purple-900 to-emerald-950',
+                bosses: [
+                    {
+                        id: 'rockwell-prime',
+                        name: 'Rockwell Prime',
+                        shortName: 'Rockwell Prime',
+                        icon: 'fa-biohazard',
+                        accent: '#c084fc',
+                        checkOnly: true,
+                        note: 'Boss final (Terminus; minions: Rockwell Node y Corrupted Survivor) · Gamma: misiones Gamma + 6 Mutágenos · Beta: misiones Beta + 12 Mutágenos · Alpha: misiones Alpha + 24 Mutágenos (11 en Single Player)',
+                        difficulties: []
+                    }
+                ],
+                inventory: []
+            },
+            {
+                id: 'fjordur',
+                name: 'Fjordur',
+                subtitle: 'Reinos Mitológicos • Beyla, Steinbjörn, Hati y Sköll y Fenrisúlfr',
+                gradient: 'from-sky-950 via-slate-900 to-emerald-950',
+                bosses: [
+                    {
+                        id: 'beyla',
+                        name: 'Beyla',
+                        shortName: 'Beyla',
+                        icon: 'fa-bug',
+                        accent: '#fbbf24',
+                        difficulties: [
+                            {
+                                key: 'gamma',
+                                label: 'Nivel 50+',
+                                fullLabel: 'Nivel mín. 50',
+                                barClass: 'bg-emerald-500',
+                                titleClass: 'text-emerald-400',
+                                reqs: [
+                                    { name: 'Runestone', req: 30 }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        id: 'steinbjorn',
+                        name: 'Steinbjörn',
+                        shortName: 'Steinbjörn',
+                        icon: 'fa-paw',
+                        accent: '#94a3b8',
+                        difficulties: [
+                            {
+                                key: 'gamma',
+                                label: 'Nivel 50+',
+                                fullLabel: 'Nivel mín. 50',
+                                barClass: 'bg-emerald-500',
+                                titleClass: 'text-emerald-400',
+                                reqs: [
+                                    { name: 'Runestone', req: 30 }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        id: 'hati-and-skoll',
+                        name: 'Hati and Sköll',
+                        shortName: 'Hati y Sköll',
+                        icon: 'fa-wolf-pack-battalion',
+                        accent: '#f97316',
+                        difficulties: [
+                            {
+                                key: 'gamma',
+                                label: 'Nivel 50+',
+                                fullLabel: 'Nivel mín. 50',
+                                barClass: 'bg-emerald-500',
+                                titleClass: 'text-emerald-400',
+                                reqs: [
+                                    { name: 'Runestone', req: 30 }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        id: 'fenrisulfr',
+                        name: 'Fenrisúlfr',
+                        shortName: 'Fenrisúlfr',
+                        icon: 'fa-crown',
+                        accent: '#e879f9',
+                        difficulties: [
+                            {
+                                key: 'gamma',
+                                label: 'Gamma',
+                                fullLabel: 'Dificultad Gamma',
+                                barClass: 'bg-emerald-500',
+                                titleClass: 'text-emerald-400',
+                                reqs: [
+                                    { name: 'Runestone', req: 200 }
+                                ]
+                            },
+                            {
+                                key: 'beta',
+                                label: 'Beta',
+                                fullLabel: 'Dificultad Beta',
+                                barClass: 'bg-sky-500',
+                                titleClass: 'text-sky-400',
+                                reqs: [
+                                    { name: 'Runestone', req: 400 }
+                                ]
+                            },
+                            {
+                                key: 'alpha',
+                                label: 'Alpha',
+                                fullLabel: 'Dificultad Alpha',
+                                barClass: 'bg-rose-500',
+                                titleClass: 'text-rose-400',
+                                reqs: [
+                                    { name: 'Runestone', req: 800 }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                inventory: [
+                    { name: 'Runestone', category: 'tributos', icon: 'fa-gem' }
+                ]
+            },
+            {
+                id: 'lost-island',
+                name: 'Lost Island',
+                subtitle: 'Ruinas Perdidas • Dinopithecus King (Niv. 55 / 75 / 100)',
+                gradient: 'from-lime-950 via-emerald-950 to-amber-950',
+                bosses: [
+                    {
+                        id: 'dinopithecus-king',
+                        name: 'Dinopithecus King',
+                        shortName: 'Dinopithecus King',
+                        icon: 'fa-crown',
+                        accent: '#a3e635',
+                        difficulties: [
+                            {
+                                key: 'gamma',
+                                label: 'Gamma (Nv.55)',
+                                fullLabel: 'Gamma (Nivel 55)',
+                                barClass: 'bg-emerald-500',
+                                titleClass: 'text-emerald-400',
+                                reqs: [
+                                    { name: 'Artifact of the Cunning', req: 1 },
+                                    { name: 'Artifact of the Hunter', req: 1 },
+                                    { name: 'Artifact of the Pack', req: 1 },
+                                    { name: 'Artifact of the Skylord', req: 1 },
+                                    { name: 'Allosaurus Brain', req: 3 },
+                                    { name: 'Argentavis Talon', req: 5 },
+                                    { name: 'Sarcosuchus Skin', req: 5 },
+                                    { name: 'Therizino Claws', req: 3 },
+                                    { name: 'Titanoboa Venom', req: 5 }
+                                ]
+                            },
+                            {
+                                key: 'beta',
+                                label: 'Beta (Nv.75)',
+                                fullLabel: 'Beta (Nivel 75)',
+                                barClass: 'bg-sky-500',
+                                titleClass: 'text-sky-400',
+                                reqs: [
+                                    { name: 'Artifact of the Hunter', req: 1 },
+                                    { name: 'Artifact of the Brute', req: 1 },
+                                    { name: 'Artifact of the Immune', req: 1 },
+                                    { name: 'Artifact of the Strong', req: 1 },
+                                    { name: 'Basilisk Scale', req: 2 },
+                                    { name: 'Megalodon Tooth', req: 5 },
+                                    { name: 'Sauropod Vertebra', req: 5 },
+                                    { name: 'Spinosaurus Sail', req: 2 },
+                                    { name: 'Thylacoleo Hook-Claw', req: 5 }
+                                ]
+                            },
+                            {
+                                key: 'alpha',
+                                label: 'Alpha (Nv.100)',
+                                fullLabel: 'Alpha (Nivel 100)',
+                                barClass: 'bg-rose-500',
+                                titleClass: 'text-rose-400',
+                                reqs: [
+                                    { name: 'Artifact of the Hunter', req: 1 },
+                                    { name: 'Artifact of the Devious', req: 1 },
+                                    { name: 'Artifact of the Devourer', req: 1 },
+                                    { name: 'Artifact of the Massive', req: 1 },
+                                    { name: 'Therizino Claws', req: 5 },
+                                    { name: 'Basilisk Scale', req: 2 },
+                                    { name: 'Megalodon Tooth', req: 10 },
+                                    { name: 'Spinosaurus Sail', req: 2 },
+                                    { name: 'Giganotosaurus Heart', req: 1 },
+                                    { name: 'Megalania Toxin', req: 10 },
+                                    { name: 'Tusoteuthis Tentacle', req: 2 },
+                                    { name: 'Tyrannosaurus Arm', req: 5 },
+                                    { name: 'Yutyrannus Lungs', req: 2 }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                inventory: [
+                    { name: 'Artifact of the Cunning', category: 'artefactos', img: 'img/artifacts/Cunning.jpg' },
+                    { name: 'Artifact of the Hunter', category: 'artefactos', img: 'img/artifacts/Hunter.jpg' },
+                    { name: 'Artifact of the Pack', category: 'artefactos', img: 'img/artifacts/Pack.jpg' },
+                    { name: 'Artifact of the Skylord', category: 'artefactos', img: 'img/artifacts/Skylord.jpg' },
+                    { name: 'Artifact of the Brute', category: 'artefactos', img: 'img/artifacts/Brute.jpg' },
+                    { name: 'Artifact of the Immune', category: 'artefactos', img: 'img/artifacts/Immune.jpg' },
+                    { name: 'Artifact of the Strong', category: 'artefactos', img: 'img/artifacts/Strong.jpg' },
+                    { name: 'Artifact of the Devious', category: 'artefactos', img: 'img/artifacts/Devious.jpg' },
+                    { name: 'Artifact of the Devourer', category: 'artefactos', img: 'img/artifacts/Devourer.jpg' },
+                    { name: 'Artifact of the Massive', category: 'artefactos', img: 'img/artifacts/Massive.jpg' },
+                    { name: 'Allosaurus Brain', category: 'tributos', icon: 'fa-brain' },
+                    { name: 'Argentavis Talon', category: 'tributos', icon: 'fa-feather' },
+                    { name: 'Sarcosuchus Skin', category: 'tributos', icon: 'fa-skull' },
+                    { name: 'Therizino Claws', category: 'tributos', icon: 'fa-claw-marks' },
+                    { name: 'Titanoboa Venom', category: 'tributos', icon: 'fa-flask' },
+                    { name: 'Basilisk Scale', category: 'tributos', icon: 'fa-shield' },
+                    { name: 'Megalodon Tooth', category: 'tributos', icon: 'fa-tooth' },
+                    { name: 'Sauropod Vertebra', category: 'tributos', icon: 'fa-bone' },
+                    { name: 'Spinosaurus Sail', category: 'tributos', icon: 'fa-bone' },
+                    { name: 'Thylacoleo Hook-Claw', category: 'tributos', icon: 'fa-claw-marks' },
+                    { name: 'Giganotosaurus Heart', category: 'tributos', icon: 'fa-heart' },
+                    { name: 'Megalania Toxin', category: 'tributos', icon: 'fa-flask' },
+                    { name: 'Tusoteuthis Tentacle', category: 'tributos', icon: 'fa-water' },
+                    { name: 'Tyrannosaurus Arm', category: 'tributos', icon: 'fa-bone' },
+                    { name: 'Yutyrannus Lungs', category: 'tributos', icon: 'fa-lungs' }
+                ]
+            }
         ];
 
         // Asegura que todos los mapas tengan su lista única de ítems a partir de los requisitos de sus bosses
@@ -1401,7 +2049,8 @@
                         ? 'grayscale opacity-55 bg-wood-950/90 border-stone-600/60'
                         : 'bg-wood-900/90 border-brass-dark/60';
 
-                    const barsHtml = boss.difficulties.map(diff => {
+                    const hasDiffs = Array.isArray(boss.difficulties) && boss.difficulties.length > 0;
+                    const barsHtml = hasDiffs ? boss.difficulties.map(diff => {
                         const st = getDifficultyStatus(map.id, diff);
                         return `
                             <div class="space-y-0.5">
@@ -1414,23 +2063,21 @@
                                 </div>
                             </div>
                         `;
-                    }).join('');
+                    }).join('') : '';
 
                     return `
                         <div class="rounded-lg border p-2 ${stateClasses} transition">
-                            <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <div class="flex items-center justify-between gap-2 ${hasDiffs ? 'mb-1.5' : ''}">
                                 <div class="flex items-center gap-2 min-w-0">
                                     <i class="fa-solid ${boss.icon} text-xs shrink-0" style="color: ${boss.accent}"></i>
                                     <span class="font-cinzel text-xs font-bold text-parchment-light truncate">${boss.shortName || boss.name}</span>
                                 </div>
                                 ${done
                                     ? '<span class="px-2 py-0.5 rounded bg-stone-800 text-stone-300 font-cinzel text-[9px] font-bold uppercase shrink-0">Realizado</span>'
-                                    : ''
+                                    : (!hasDiffs ? '<span class="font-cinzel text-[9px] text-parchment-dark uppercase shrink-0">Pendiente</span>' : '')
                                 }
                             </div>
-                            <div class="space-y-1">
-                                ${barsHtml}
-                            </div>
+                            ${hasDiffs ? `<div class="space-y-1">${barsHtml}</div>` : ''}
                         </div>
                     `;
                 }).join('');
@@ -1480,7 +2127,7 @@
                 if (!items.length) return '';
                 const rowsHtml = items.map(item => {
                     const qty = getStockQty(map.id, item.name);
-                    const optionsHtml = Array.from({ length: 201 }, (_, n) =>
+                    const optionsHtml = Array.from({ length: 301 }, (_, n) =>
                         `<option value="${n}" ${n === qty ? 'selected' : ''}>${n}</option>`
                     ).join('');
 
@@ -1560,6 +2207,34 @@
                         ? 'bg-wood-950/80 border-stone-600/70 grayscale opacity-75'
                         : 'bg-wood-900/75 border-brass-dark/80'
                 }`;
+
+                if (boss.checkOnly || !boss.difficulties || boss.difficulties.length === 0) {
+                    bossEl.innerHTML = `
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-10 h-10 rounded-full bg-wood-950 border border-brass flex items-center justify-center shadow shrink-0">
+                                    <i class="fa-solid ${boss.icon} text-lg" style="color: ${boss.accent}"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <h4 class="font-western text-xl sm:text-2xl text-parchment-light tracking-wide truncate">${boss.name}</h4>
+                                    ${boss.note ? `<p class="font-body text-xs text-parchment-dark">${boss.note}</p>` : ''}
+                                </div>
+                            </div>
+
+                            <button type="button" onclick="handleToggleBossDone('${boss.id}')"
+                                    class="px-3.5 py-1.5 rounded-lg font-cinzel text-xs font-bold border transition flex items-center gap-2 shrink-0 ${
+                                        done
+                                            ? 'bg-emerald-950/90 text-emerald-300 border-emerald-500/60 hover:bg-emerald-900/80'
+                                            : 'bg-wood-800 text-parchment-light border-brass-dark hover:bg-wood-700'
+                                    }">
+                                <i class="fa-solid ${done ? 'fa-circle-check' : 'fa-check'}"></i>
+                                <span>${done ? 'Realizado' : 'Marcar Realizado'}</span>
+                            </button>
+                        </div>
+                    `;
+                    container.appendChild(bossEl);
+                    return;
+                }
 
                 const diffByKey = {};
                 diffKeys.forEach(k => {
@@ -1858,9 +2533,24 @@
 
         function copyMissingReportText() {
             if (!lastGeneratedReportText) return;
-            navigator.clipboard.writeText(lastGeneratedReportText)
-                .then(() => showToast('Copiado para redes', 'Texto listo para pegar en tus redes sociales.'))
-                .catch(() => showToast('Error al copiar', 'No se pudo acceder al portapapeles.'));
+            const textarea = document.createElement('textarea');
+            textarea.value = lastGeneratedReportText;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                const ok = document.execCommand('copy');
+                document.body.removeChild(textarea);
+                if (ok) {
+                    showToast('Copiado para redes', 'Texto listo para pegar en tus redes sociales.');
+                } else {
+                    showToast('Error al copiar', 'No se pudo acceder al portapapeles.');
+                }
+            } catch (_) {
+                document.body.removeChild(textarea);
+                showToast('Error al copiar', 'No se pudo acceder al portapapeles.');
+            }
         }
 
         function handleToggleBossDone(bossId) {
