@@ -179,6 +179,9 @@
             border: 1px solid #2b1a0c;
         }
     </style>
+    <!-- Favicon para la pestaña del navegador -->
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link rel="apple-touch-icon" href="img/favicon.png">
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-brass selection:text-wood-950 relative pt-16">
 
@@ -189,11 +192,8 @@
     <header class="fixed top-0 left-0 right-0 z-30 border-b-2 border-brass-dark/80 bg-wood-950/90 backdrop-blur-sm shadow-2xl">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
             <button onclick="showHomeView()" class="flex items-center gap-3 text-left group focus:outline-none">
-                <div class="w-10 h-10 rounded-full brass-frame flex items-center justify-center p-0.5 shadow-md group-hover:scale-105 transition-transform">
-                    <div class="w-full h-full rounded-full bg-dino-olive flex items-center justify-center border border-brass-dark">
-                        <i class="fa-solid fa-dragon text-brass-light text-base"></i>
-                    </div>
-                </div>
+                <img src="img/favicon.png" alt="LF La Familia"
+                     class="h-10 w-auto object-contain drop-shadow-md group-hover:scale-105 transition-transform shrink-0">
                 <div>
                     <span class="font-western text-parchment-light text-base sm:text-lg tracking-wider block leading-none">LA FAMILIA</span>
                     <span class="font-cinzel text-[11px] text-brass-light tracking-[0.2em] uppercase block leading-tight">ARK: Survival Ascended</span>
@@ -462,11 +462,8 @@
     <footer class="relative z-20 border-t-2 border-brass-dark bg-wood-950/95 text-parchment-dark py-8 px-4 mt-auto">
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
             <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-full brass-frame flex items-center justify-center p-0.5">
-                    <div class="w-full h-full rounded-full bg-dino-olive flex items-center justify-center">
-                        <i class="fa-solid fa-paw text-brass-light text-lg"></i>
-                    </div>
-                </div>
+                <img src="img/favicon.png" alt="LF La Familia"
+                     class="h-11 w-auto object-contain shrink-0">
                 <div>
                     <p class="font-western text-parchment-light text-base tracking-wider">LA FAMILIA</p>
                     <p class="font-cinzel text-xs text-brass-light tracking-[0.22em]">TODO POR EL VICIO</p>
