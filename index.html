@@ -2573,6 +2573,28 @@
         const DISCORD_WEBHOOK_URL = 'https://discord.com/api/webhooks/1582845119118180464/MxJ3rFNUGsUaO85rV6iTtXYjY5URFuiM28ZfnPSbGILp1-8xYhtDe0RW55cRb7Bh3GSu';
         let isSendingDiscord = false;
 
+        function buildProgressBar(pct, length = 12) {
+            const clamped = Math.max(0, Math.min(100, pct));
+            const filled = Math.round((clamped / 100) * length);
+            return '▰'.repeat(filled) + '▱'.repeat(length - filled);
+        }
+
+        function splitFieldChunks(lines, maxLen = 1000) {
+            const chunks = [];
+            let current = '';
+            lines.forEach(line => {
+                const candidate = current ? `${current}\n${line}` : line;
+                if (candidate.length > maxLen) {
+                    if (current) chunks.push(current);
+                    current = line.slice(0, maxLen);
+                } else {
+                    current = candidate;
+                }
+            });
+            if (current) chunks.push(current);
+            return chunks;
+        }
+
         async function sendDiscordNotification() {
             if (!isLoggedIn()) {
                 openAuthModal();
@@ -2582,66 +2604,138 @@
             if (isSendingDiscord) return;
 
             const map = arkMaps.find(m => m.id === activeMapId) || arkMaps[0];
-            const ignoreDoneCheckbox = document.getElementById('report-ignore-done');
-            const ignoreDone = ignoreDoneCheckbox ? ignoreDoneCheckbox.checked : true;
-            const { artifacts, tributes, trophies } = computeMissingMatrix(map, ignoreDone);
+            const updatedBy = currentSession && currentSession.username ? currentSession.username : 'La Familia';
 
-            const formatDiscordItem = (it) => {
-                const parts = [];
-                if (it.gamma) parts.push(`G: -${it.gamma}`);
-                if (it.beta) parts.push(`B: -${it.beta}`);
-                if (it.alpha) parts.push(`A: -${it.alpha}`);
-                return `• **${it.name}** (${parts.join(' | ')})`;
+            const uniqueInventory = Array.from(
+                new Map(map.inventory.map(item => [item.name, item])).values()
+            );
+
+            // Calcular requisito máximo en el mapa para cada ítem
+            const maxReqByItem = new Map();
+            map.bosses.forEach(boss => {
+                (boss.difficulties || []).forEach(diff => {
+                    diff.reqs.forEach(r => {
+                        const prev = maxReqByItem.get(r.name) || 0;
+                        if (r.req > prev) maxReqByItem.set(r.name, r.req);
+                    });
+                });
+            });
+
+            const artifacts = uniqueInventory.filter(i => i.category === 'artefactos');
+            const trophies = uniqueInventory.filter(i => i.category !== 'artefactos' && i.name.toLowerCase().includes('trophy'));
+            const tributes = uniqueInventory.filter(i => i.category !== 'artefactos' && !i.name.toLowerCase().includes('trophy'));
+
+            const formatVisualItemLine = (item) => {
+                const have = getStockQty(map.id, item.name);
+                const maxReq = maxReqByItem.get(item.name) || 0;
+                const cleanName = item.name.replace(/^Artifact of the\s+/i, '');
+
+                if (maxReq > 0) {
+                    const done = have >= maxReq;
+                    const statusIcon = done ? '✅' : (have > 0 ? '🟡' : '⬜');
+                    return `${statusIcon} **${cleanName}** — \`${have}/${maxReq}\``;
+                }
+                const statusIcon = have > 0 ? '✅' : '⬜';
+                return `${statusIcon} **${cleanName}** — \`${have}\``;
             };
 
-            const fields = [];
-            if (artifacts.length) {
-                fields.push({
-                    name: `💎 Artefactos que faltan (${artifacts.length})`,
-                    value: artifacts.map(formatDiscordItem).join('\n').slice(0, 1024),
-                    inline: false
-                });
-            }
-            if (tributes.length) {
-                fields.push({
-                    name: `🦴 Tributos que faltan (${tributes.length})`,
-                    value: tributes.map(formatDiscordItem).join('\n').slice(0, 1024),
-                    inline: false
-                });
-            }
-            if (trophies.length) {
-                fields.push({
-                    name: `🏆 Trofeos que faltan (${trophies.length})`,
-                    value: trophies.map(formatDiscordItem).join('\n').slice(0, 1024),
-                    inline: false
-                });
-            }
+            const buildCategoryFields = (emoji, label, items, inline = false) => {
+                if (!items.length) return [];
+                const completedCount = items.filter(it => {
+                    const have = getStockQty(map.id, it.name);
+                    const req = maxReqByItem.get(it.name) || 1;
+                    return have >= req;
+                }).length;
 
-            const allDone = fields.length === 0;
-            const updatedBy = currentSession && currentSession.username ? currentSession.username : 'La Familia';
+                const lines = items.map(formatVisualItemLine);
+                const chunks = splitFieldChunks(lines, 980);
+                return chunks.map((chunk, idx) => ({
+                    name: idx === 0
+                        ? `${emoji} ${label} (${completedCount}/${items.length})`
+                        : `${emoji} ${label} (cont.)`,
+                    value: chunk,
+                    inline
+                }));
+            };
+
+            // Progreso visual por Boss
+            const bossLines = map.bosses.map(boss => {
+                const done = isBossDone(map.id, boss.id);
+                if (done) {
+                    return `🏆 ~~**${boss.name}**~~ — **¡DERROTADO!**`;
+                }
+                if (boss.checkOnly || !boss.difficulties || boss.difficulties.length === 0) {
+                    return `⚔️ **${boss.name}** — ⏳ *Pendiente*`;
+                }
+                const diffSummaries = boss.difficulties.map(diff => {
+                    const st = getDifficultyStatus(map.id, diff);
+                    const badge = st.ready ? '🟢' : (st.pct >= 50 ? '🟡' : '🔴');
+                    return `${badge} **${diff.label}:** \`${st.done}/${st.total}\` (${st.pct}%)`;
+                }).join('  •  ');
+                return `🐉 **${boss.name}**\n> ${diffSummaries}`;
+            });
+
+            // Calcular porcentaje global del almacén del mapa
+            let totalItemsChecked = 0;
+            let totalItemsReady = 0;
+            uniqueInventory.forEach(it => {
+                const have = getStockQty(map.id, it.name);
+                const req = maxReqByItem.get(it.name) || 1;
+                totalItemsChecked++;
+                if (have >= req) totalItemsReady++;
+            });
+            const globalPct = totalItemsChecked > 0 ? Math.round((totalItemsReady / totalItemsChecked) * 100) : 100;
+            const globalBar = buildProgressBar(globalPct, 14);
+
+            const colorByMap = {
+                'the-island': 0x10b981,
+                'scorched-earth': 0xf59e0b,
+                'the-center': 0x06b6d4,
+                'aberration': 0xc026d3,
+                'extinction': 0x8b5cf6,
+                'ragnarok': 0x38bdf8,
+                'valguero': 0x14b8a6,
+                'crystal-isles': 0xf43f5e,
+                'genesis-1': 0x3b82f6,
+                'genesis-2': 0x9333ea,
+                'fjordur': 0x0284c7,
+                'lost-island': 0x84cc16
+            };
+
+            const embeds = [
+                {
+                    author: {
+                        name: `LA FAMILIA • ARK: SURVIVAL ASCENDED`
+                    },
+                    title: `🗺️ ESTADO DEL ALMACÉN — ${map.name.toUpperCase()}`,
+                    description: [
+                        `*${map.subtitle}*`,
+                        '',
+                        `**Progreso general de recursos:** \`${globalBar}\` **${globalPct}%** (${totalItemsReady}/${totalItemsChecked})`,
+                        '',
+                        '**⚔️ SITUACIÓN DE BOSSES**',
+                        bossLines.join('\n')
+                    ].join('\n'),
+                    color: globalPct === 100 ? 0x10b981 : (colorByMap[map.id] || 0xc59648),
+                    fields: [
+                        ...buildCategoryFields('💎', 'Artefactos Conseguidos / Totales', artifacts, false),
+                        ...buildCategoryFields('🦴', 'Tributos Conseguidos / Totales', tributes, false),
+                        ...buildCategoryFields('🏆', 'Trofeos Conseguidos / Totales', trophies, false)
+                    ],
+                    footer: {
+                        text: `Actualizado por ${updatedBy} • Leyenda: ✅ Completo  🟡 En curso  ⬜ Vacío`
+                    },
+                    timestamp: new Date().toISOString()
+                }
+            ];
 
             const payload = {
                 username: 'HLN-A • La Familia',
-                content: `@everyone 🦖 **${updatedBy}** ha actualizado el almacén de **${map.name.toUpperCase()}**.`,
+                content: `@everyone 🦖 **${updatedBy}** ha actualizado el progreso de **${map.name.toUpperCase()}**`,
                 allowed_mentions: {
                     parse: ['everyone']
                 },
-                embeds: [
-                    {
-                        title: allDone
-                            ? `✅ ${map.name.toUpperCase()} — ¡TODO LISTO!`
-                            : `📜 Estado de Faltantes — ${map.name.toUpperCase()}`,
-                        description: allDone
-                            ? 'No falta ningún artefacto, tributo ni trofeo para los bosses pendientes.'
-                            : 'Resumen actualizado de lo que queda por farmear en este mapa:',
-                        color: allDone ? 0x10b981 : 0xc59648,
-                        fields,
-                        footer: {
-                            text: `ARK: Survival Ascended • Actualizado por ${updatedBy}`
-                        },
-                        timestamp: new Date().toISOString()
-                    }
-                ]
+                embeds
             };
 
             isSendingDiscord = true;
@@ -2655,7 +2749,7 @@
                 if (!response.ok) {
                     throw new Error(`HTTP ${response.status}`);
                 }
-                showToast('Aviso enviado a Discord', `Se ha notificado a @everyone sobre ${map.name}.`);
+                showToast('Aviso enviado a Discord', `Se ha enviado el estado completo de ${map.name}.`);
             } catch (err) {
                 console.error('Error enviando webhook de Discord:', err);
                 showToast('Error con Discord', 'No se pudo enviar la notificación. Revisa la URL del webhook.');
