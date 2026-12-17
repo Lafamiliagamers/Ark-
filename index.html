@@ -2727,6 +2727,14 @@
                 .catch(() => showToast('Error al copiar', 'No se pudo acceder al portapapeles.'));
         }
 
+        function getFaviconAvatarUrl() {
+            try {
+                return new URL('img/favicon.png', window.location.href).href;
+            } catch (_) {
+                return 'img/favicon.png';
+            }
+        }
+
         const DISCORD_WEBHOOK_URL = 'https://discord.com/api/webhooks/1582845119118180464/MxJ3rFNUGsUaO85rV6iTtXYjY5URFuiM28ZfnPSbGILp1-8xYhtDe0RW55cRb7Bh3GSu';
         let isSendingDiscord = false;
 
@@ -2888,6 +2896,7 @@
 
             const payload = {
                 username: 'HLN-A • La Familia',
+                avatar_url: getFaviconAvatarUrl(),
                 content: `@everyone 🦖 **${updatedBy}** ha actualizado el progreso de **${map.name.toUpperCase()}**`,
                 allowed_mentions: {
                     parse: ['everyone']
@@ -3100,6 +3109,7 @@
 
             const payload = {
                 username: 'HLN-A • La Familia',
+                avatar_url: getFaviconAvatarUrl(),
                 content: `@everyone ⚡ **${updatedBy}** ha registrado novedades en **${map.name.toUpperCase()}**`,
                 allowed_mentions: {
                     parse: ['everyone']
