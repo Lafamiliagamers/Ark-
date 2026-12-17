@@ -295,16 +295,20 @@
                             </p>
                         </div>
 
-                        <div class="flex flex-wrap items-center gap-2.5">
-                            <button type="button" onclick="sendDiscordNotification()" class="px-3.5 py-2 rounded-lg bg-[#5865F2] hover:bg-[#4752C4] border border-indigo-300/50 text-white font-cinzel text-xs sm:text-sm font-bold transition flex items-center gap-2 shadow-md">
-                                <i class="fa-brands fa-discord"></i>
-                                <span>Avisar Discord</span>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 w-full md:w-auto shrink-0">
+                            <button type="button" onclick="sendDiscordNotification()" class="px-4 py-2 rounded-lg bg-wood-800 hover:bg-wood-700 border border-brass-dark text-parchment-light font-cinzel text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 shadow-md whitespace-nowrap">
+                                <i class="fa-solid fa-map text-brass-light"></i>
+                                <span>Mapa completo</span>
                             </button>
-                            <button onclick="handleResetMapClick()" class="px-3.5 py-2 rounded-lg bg-wood-800 hover:bg-wood-700 border border-brass-dark text-parchment-light font-cinzel text-xs sm:text-sm font-bold transition flex items-center gap-2">
+                            <button type="button" onclick="sendDiscordRecentUpdates()" class="px-4 py-2 rounded-lg bg-wood-800 hover:bg-wood-700 border border-brass-dark text-parchment-light font-cinzel text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 shadow-md whitespace-nowrap">
+                                <i class="fa-solid fa-bolt text-brass-light"></i>
+                                <span>Últimos cambios</span>
+                            </button>
+                            <button onclick="handleResetMapClick()" class="px-4 py-2 rounded-lg bg-wood-800 hover:bg-wood-700 border border-brass-dark text-parchment-light font-cinzel text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 shadow-md whitespace-nowrap">
                                 <i class="fa-solid fa-rotate-left text-brass-light"></i>
                                 <span>Reiniciar Mapa</span>
                             </button>
-                            <button onclick="scrollToMapIndex()" class="brass-button px-4 py-2 rounded-lg text-wood-950 font-cinzel text-xs sm:text-sm font-extrabold flex items-center gap-2">
+                            <button onclick="scrollToMapIndex()" class="brass-button px-4 py-2 rounded-lg text-wood-950 font-cinzel text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 whitespace-nowrap">
                                 <i class="fa-solid fa-arrow-up"></i>
                                 <span>Cambiar Mapa</span>
                             </button>
@@ -442,6 +446,11 @@
                         <i class="fa-brands fa-discord"></i>
                         <span>Enviar a Discord</span>
                     </button>
+                    <button type="button" onclick="sendDiscordRecentUpdates()"
+                            class="px-4 py-2 rounded-lg bg-indigo-950/90 hover:bg-indigo-900 border border-indigo-400/50 text-indigo-100 font-cinzel text-xs font-bold flex items-center gap-2 shadow">
+                        <i class="fa-solid fa-bolt text-amber-300"></i>
+                        <span>Enviar novedades</span>
+                    </button>
                     <button type="button" onclick="copyMissingReportText()"
                             class="px-4 py-2 rounded-lg bg-wood-800 hover:bg-wood-700 border border-brass-dark text-parchment-light font-cinzel text-xs font-bold flex items-center gap-2">
                         <i class="fa-solid fa-share-nodes text-brass-light"></i>
@@ -506,9 +515,11 @@
         const STOCK_STORAGE_KEY = 'la_familia_asa_stock_v1';
         const DONE_BOSSES_KEY = 'la_familia_asa_done_bosses_v1';
         const SESSION_KEY = 'la_familia_asa_session_v1';
+        const RECENT_CHANGES_KEY = 'la_familia_asa_recent_changes_v1';
 
         const DB_STOCK_PATH = 'la_familia_asa_stock';
         const DB_DONE_PATH = 'la_familia_asa_done_bosses';
+        const DB_CHANGES_PATH = 'la_familia_asa_recent_changes';
 
         // Credenciales de administrador compartido (cámbialas por las de La Familia)
         const ADMIN_CREDENTIALS = {
@@ -529,10 +540,12 @@
 
         let stockDbRef = null;
         let doneDbRef = null;
+        let changesDbRef = null;
         try {
             firebase.initializeApp(firebaseConfig);
             stockDbRef = firebase.database().ref(DB_STOCK_PATH);
             doneDbRef = firebase.database().ref(DB_DONE_PATH);
+            changesDbRef = firebase.database().ref(DB_CHANGES_PATH);
         } catch (err) {
             console.warn('No se pudo inicializar Firebase Realtime Database:', err);
         }
@@ -541,6 +554,8 @@
         let mapStock = JSON.parse(localStorage.getItem(STOCK_STORAGE_KEY) || '{}');
         // Estructura: { [mapId]: { [bossId]: boolean } }
         let completedBosses = JSON.parse(localStorage.getItem(DONE_BOSSES_KEY) || '{}');
+        // Estructura: { [mapId]: { entries: Array<{ id, type, label, delta, qty, done, by, at }> } }
+        let recentChangesByMap = JSON.parse(localStorage.getItem(RECENT_CHANGES_KEY) || '{}');
 
         let activeMapId = 'the-island';
         let currentSession = loadSession();
@@ -565,11 +580,96 @@
             return Boolean(completedBosses[mapId] && completedBosses[mapId][bossId]);
         }
 
+        function getMapChanges(mapId) {
+            const bucket = recentChangesByMap[mapId];
+            if (!bucket) return [];
+            if (Array.isArray(bucket)) return bucket;
+            if (Array.isArray(bucket.entries)) return bucket.entries;
+            return [];
+        }
+
+        function saveMapChanges(mapId, entries) {
+            const trimmed = entries.slice(-40);
+            recentChangesByMap[mapId] = { entries: trimmed };
+            localStorage.setItem(RECENT_CHANGES_KEY, JSON.stringify(recentChangesByMap));
+
+            if (changesDbRef) {
+                changesDbRef
+                    .child(sanitizeDbKey(mapId))
+                    .set({ entries: trimmed })
+                    .catch(err => console.warn('Error guardando novedades en Firebase:', err));
+            }
+        }
+
+        function clearMapChanges(mapId) {
+            delete recentChangesByMap[mapId];
+            localStorage.setItem(RECENT_CHANGES_KEY, JSON.stringify(recentChangesByMap));
+            if (changesDbRef) {
+                changesDbRef.child(sanitizeDbKey(mapId)).set(null).catch(() => {});
+            }
+        }
+
+        function recordStockDelta(mapId, itemName, prevQty, newQty) {
+            const delta = newQty - prevQty;
+            if (delta === 0) return;
+
+            const actor = (currentSession && currentSession.username) || 'La Familia';
+            const entries = getMapChanges(mapId);
+            const existingIdx = entries.findIndex(e => e.type === 'stock' && e.itemName === itemName);
+
+            if (existingIdx >= 0) {
+                const prevEntry = entries[existingIdx];
+                const combinedDelta = (prevEntry.delta || 0) + delta;
+                entries.splice(existingIdx, 1);
+                if (combinedDelta !== 0) {
+                    entries.push({
+                        id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+                        type: 'stock',
+                        itemName,
+                        delta: combinedDelta,
+                        qty: newQty,
+                        by: actor,
+                        at: Date.now()
+                    });
+                }
+            } else {
+                entries.push({
+                    id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+                    type: 'stock',
+                    itemName,
+                    delta,
+                    qty: newQty,
+                    by: actor,
+                    at: Date.now()
+                });
+            }
+
+            saveMapChanges(mapId, entries);
+        }
+
+        function recordBossStatusChange(mapId, bossId, bossName, done) {
+            const actor = (currentSession && currentSession.username) || 'La Familia';
+            const entries = getMapChanges(mapId);
+            const filtered = entries.filter(e => !(e.type === 'boss' && e.bossId === bossId));
+            filtered.push({
+                id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+                type: 'boss',
+                bossId,
+                bossName,
+                done,
+                by: actor,
+                at: Date.now()
+            });
+            saveMapChanges(mapId, filtered);
+        }
+
         function persistStockItem(mapId, itemName, qty) {
+            const prevQty = getStockQty(mapId, itemName);
             if (!mapStock[mapId]) mapStock[mapId] = {};
             mapStock[mapId][itemName] = qty;
             localStorage.setItem(STOCK_STORAGE_KEY, JSON.stringify(mapStock));
 
+            recordStockDelta(mapId, itemName, prevQty, qty);
             refreshAllViews();
 
             if (stockDbRef) {
@@ -585,6 +685,10 @@
             if (!completedBosses[mapId]) completedBosses[mapId] = {};
             completedBosses[mapId][bossId] = done;
             localStorage.setItem(DONE_BOSSES_KEY, JSON.stringify(completedBosses));
+
+            const mapObj = arkMaps.find(m => m.id === mapId);
+            const bossObj = mapObj && mapObj.bosses ? mapObj.bosses.find(b => b.id === bossId) : null;
+            recordBossStatusChange(mapId, bossId, (bossObj && bossObj.name) || bossId, done);
 
             refreshAllViews();
 
@@ -602,6 +706,7 @@
             delete completedBosses[mapId];
             localStorage.setItem(STOCK_STORAGE_KEY, JSON.stringify(mapStock));
             localStorage.setItem(DONE_BOSSES_KEY, JSON.stringify(completedBosses));
+            clearMapChanges(mapId);
 
             refreshAllViews();
 
@@ -652,6 +757,23 @@
                     completedBosses = parsed;
                     localStorage.setItem(DONE_BOSSES_KEY, JSON.stringify(completedBosses));
                     refreshAllViews();
+                });
+            }
+
+            if (changesDbRef) {
+                changesDbRef.on('value', (snapshot) => {
+                    const raw = snapshot.val() || {};
+                    const parsed = {};
+                    Object.entries(raw).forEach(([encMap, bucket]) => {
+                        const mId = decodeDbKey(encMap);
+                        if (bucket && Array.isArray(bucket.entries)) {
+                            parsed[mId] = { entries: bucket.entries };
+                        } else if (Array.isArray(bucket)) {
+                            parsed[mId] = { entries: bucket };
+                        }
+                    });
+                    recentChangesByMap = parsed;
+                    localStorage.setItem(RECENT_CHANGES_KEY, JSON.stringify(recentChangesByMap));
                 });
             }
         }
@@ -2802,6 +2924,160 @@
         function showHomeView() {
             document.getElementById('map-tracker-section').classList.add('hidden');
             window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+
+        async function sendDiscordRecentUpdates() {
+            if (!isLoggedIn()) {
+                openAuthModal();
+                showToast('Sesión Requerida', 'Inicia sesión para enviar avisos a Discord.');
+                return;
+            }
+            if (isSendingDiscord) return;
+
+            const map = arkMaps.find(m => m.id === activeMapId) || arkMaps[0];
+            const updatedBy = currentSession && currentSession.username ? currentSession.username : 'La Familia';
+            const changes = getMapChanges(map.id);
+
+            if (!changes.length) {
+                showToast('Sin novedades nuevas', `No hay cambios recientes registrados en ${map.name}.`);
+                return;
+            }
+
+            const colorByMap = {
+                'the-island': 0x10b981,
+                'scorched-earth': 0xf59e0b,
+                'the-center': 0x06b6d4,
+                'aberration': 0xc026d3,
+                'extinction': 0x8b5cf6,
+                'ragnarok': 0x38bdf8,
+                'valguero': 0x14b8a6,
+                'crystal-isles': 0xf43f5e,
+                'genesis-1': 0x3b82f6,
+                'genesis-2': 0x9333ea,
+                'fjordur': 0x0284c7,
+                'lost-island': 0x84cc16
+            };
+
+            const stockChanges = changes.filter(c => c.type === 'stock');
+            const bossChanges = changes.filter(c => c.type === 'boss');
+
+            const formatCleanName = (rawName) => rawName
+                .replace(/^Artifact of the\s+/i, 'Artefacto de ')
+                .replace(/^Artifact of\s+/i, 'Artefacto de ');
+
+            const stockLines = stockChanges.map(c => {
+                const sign = c.delta > 0 ? `+${c.delta}` : `${c.delta}`;
+                const icon = c.delta > 0 ? '🟢' : '🔻';
+                const clean = formatCleanName(c.itemName || '');
+                return `${icon} **${sign}** × **${clean}** *(total: \`${c.qty}\`)*`;
+            });
+
+            const bossLines = bossChanges.map(c => {
+                return c.done
+                    ? `🏆 **${c.bossName}** marcado como **REALIZADO**`
+                    : `⚔️ **${c.bossName}** marcado como **PENDIENTE**`;
+            });
+
+            // Detectar bosses/dificultades que ahora están al 100% gracias a estos recursos
+            const readyBossLines = [];
+            if (stockChanges.length) {
+                const touchedItems = new Set(stockChanges.filter(c => c.delta > 0).map(c => c.itemName));
+                map.bosses.forEach(boss => {
+                    if (isBossDone(map.id, boss.id)) return;
+                    (boss.difficulties || []).forEach(diff => {
+                        const st = getDifficultyStatus(map.id, diff);
+                        if (!st.ready) return;
+                        const wasTouched = diff.reqs.some(r => touchedItems.has(r.name));
+                        if (wasTouched) {
+                            readyBossLines.push(`🟢 **${boss.name}** — *${diff.label}* **(100% LISTO)**`);
+                        }
+                    });
+                });
+            }
+
+            const fields = [];
+            if (stockLines.length) {
+                splitFieldChunks(stockLines, 980).forEach((chunk, idx) => {
+                    fields.push({
+                        name: idx === 0
+                            ? `📦 Recursos actualizados (${stockLines.length})`
+                            : '📦 Recursos actualizados (cont.)',
+                        value: chunk,
+                        inline: false
+                    });
+                });
+            }
+            if (bossLines.length) {
+                splitFieldChunks(bossLines, 980).forEach((chunk, idx) => {
+                    fields.push({
+                        name: idx === 0
+                            ? `⚔️ Bosses actualizados (${bossLines.length})`
+                            : '⚔️ Bosses actualizados (cont.)',
+                        value: chunk,
+                        inline: false
+                    });
+                });
+            }
+            if (readyBossLines.length) {
+                splitFieldChunks(readyBossLines, 980).forEach((chunk, idx) => {
+                    fields.push({
+                        name: idx === 0
+                            ? `🎯 ¡Listos para invocar! (${readyBossLines.length})`
+                            : '🎯 ¡Listos para invocar! (cont.)',
+                        value: chunk,
+                        inline: false
+                    });
+                });
+            }
+
+            const embeds = [
+                {
+                    author: {
+                        name: 'LA FAMILIA • ARK: SURVIVAL ASCENDED'
+                    },
+                    title: `⚡ NOVEDADES — ${map.name.toUpperCase()}`,
+                    description: [
+                        `*Resumen rápido de los últimos cambios en **${map.name}**.*`,
+                        '',
+                        `**${changes.length}** ${changes.length === 1 ? 'actualización registrada' : 'actualizaciones registradas'}`
+                    ].join('\n'),
+                    color: colorByMap[map.id] || 0xf59e0b,
+                    fields,
+                    footer: {
+                        text: `Actualizado por ${updatedBy} • Informe exprés de novedades`
+                    },
+                    timestamp: new Date().toISOString()
+                }
+            ];
+
+            const payload = {
+                username: 'HLN-A • La Familia',
+                content: `@everyone ⚡ **${updatedBy}** ha registrado novedades en **${map.name.toUpperCase()}**`,
+                allowed_mentions: {
+                    parse: ['everyone']
+                },
+                embeds
+            };
+
+            isSendingDiscord = true;
+            try {
+                const response = await fetch(DISCORD_WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                clearMapChanges(map.id);
+                showToast('Novedades enviadas', `Se han publicado los últimos cambios de ${map.name} en Discord.`);
+            } catch (err) {
+                console.error('Error enviando novedades de Discord:', err);
+                showToast('Error con Discord', 'No se pudo enviar el informe de novedades.');
+            } finally {
+                isSendingDiscord = false;
+            }
         }
 
         let toastTimer;
