@@ -304,13 +304,13 @@
                                 <i class="fa-solid fa-bolt text-brass-light"></i>
                                 <span>Últimos cambios</span>
                             </button>
-                            <button onclick="handleResetMapClick()" class="px-4 py-2 rounded-lg bg-wood-800 hover:bg-wood-700 border border-brass-dark text-parchment-light font-cinzel text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 shadow-md whitespace-nowrap">
-                                <i class="fa-solid fa-rotate-left text-brass-light"></i>
-                                <span>Reiniciar Mapa</span>
-                            </button>
-                            <button onclick="scrollToMapIndex()" class="brass-button px-4 py-2 rounded-lg text-wood-950 font-cinzel text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 whitespace-nowrap">
-                                <i class="fa-solid fa-arrow-up"></i>
+                            <button onclick="scrollToMapIndex()" class="px-4 py-2 rounded-lg bg-wood-800 hover:bg-wood-700 border border-brass-dark text-parchment-light font-cinzel text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 shadow-md whitespace-nowrap">
+                                <i class="fa-solid fa-arrow-up text-brass-light"></i>
                                 <span>Cambiar Mapa</span>
+                            </button>
+                            <button onclick="handleResetMapClick()" class="brass-button px-4 py-2 rounded-lg text-wood-950 font-cinzel text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 whitespace-nowrap">
+                                <i class="fa-solid fa-rotate-left"></i>
+                                <span>Reiniciar Mapa</span>
                             </button>
                         </div>
                     </div>
@@ -459,6 +459,44 @@
                     <button type="button" onclick="closeMissingReportModal()"
                             class="brass-button px-5 py-2 rounded-lg text-wood-950 font-cinzel text-xs font-extrabold">
                         Cerrar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL DE CONFIRMACIÓN PARA REINICIAR MAPA
+    ====================================================================== -->
+    <div id="reset-confirm-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="brass-frame rounded-2xl p-1.5 w-full max-w-md relative fade-in-up">
+            <span class="rivet top-2.5 left-2.5"></span>
+            <span class="rivet top-2.5 right-2.5"></span>
+            <span class="rivet bottom-2.5 left-2.5"></span>
+            <span class="rivet bottom-2.5 right-2.5"></span>
+
+            <div class="bg-wood-950 rounded-xl border border-brass-dark p-6">
+                <div class="flex items-center justify-between gap-2 pb-3 mb-4 border-b border-brass-dark/60">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-triangle-exclamation text-amber-400 text-lg"></i>
+                        <h3 class="font-western text-lg sm:text-xl text-parchment-light">REINICIAR MAPA</h3>
+                    </div>
+                    <button type="button" onclick="closeResetConfirmModal()" class="text-parchment-dark hover:text-parchment-light text-lg px-1.5" aria-label="Cerrar">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <p class="font-body text-sm text-parchment leading-relaxed mb-6">
+                    Esto hará que todos los contadores del mapa vuelvan a 0, ¿Deseas continuar?
+                </p>
+
+                <div class="flex items-center justify-end gap-2.5">
+                    <button type="button" onclick="closeResetConfirmModal()" class="px-4 py-2 rounded-lg bg-wood-800 hover:bg-wood-700 border border-brass-dark text-parchment-light font-cinzel text-xs font-bold transition">
+                        Retroceder
+                    </button>
+                    <button type="button" onclick="confirmResetMap()" class="px-5 py-2 rounded-lg bg-rose-700 hover:bg-rose-600 border border-rose-400/70 text-white font-cinzel text-xs font-extrabold transition shadow-md flex items-center gap-2">
+                        <i class="fa-solid fa-trash-can"></i>
+                        <span>Borrar datos</span>
                     </button>
                 </div>
             </div>
@@ -2912,6 +2950,15 @@
                 showToast('Sesión Requerida', 'Inicia sesión para reiniciar el mapa.');
                 return;
             }
+            document.getElementById('reset-confirm-modal').classList.remove('hidden');
+        }
+
+        function closeResetConfirmModal() {
+            document.getElementById('reset-confirm-modal').classList.add('hidden');
+        }
+
+        function confirmResetMap() {
+            closeResetConfirmModal();
             resetMapData(activeMapId);
             const currentMap = arkMaps.find(m => m.id === activeMapId) || arkMaps[0];
             showToast('Mapa Reiniciado', `Se han puesto a 0 el almacén y bosses de ${currentMap.name}.`);
